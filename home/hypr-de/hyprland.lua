@@ -260,7 +260,7 @@ hl.bind(mainMod .. "+ comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
 hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
 hl.bind(mainMod .. "+ W", hl.dsp.exec_cmd(ipc .. "panel-toggle wallpaper"))
 hl.bind(mainMod .. "+ Y", hl.dsp.exec_cmd("alacritty -e yazi"))
-
+hl.bind(mainMod .. "+ F", hl.dsp.exec_cmd("firefox"))
 
 -- Media keys
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))

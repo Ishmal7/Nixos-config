@@ -1,4 +1,4 @@
-{ lib, osConfig, ... }:
+{ lib, config, osConfig, ... }:
 {
   config = lib.mkIf (osConfig.myOptions.desktop == "hyprland") {
 
