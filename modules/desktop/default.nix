@@ -1,4 +1,9 @@
-{ config, lib, inputs, ...}:
+{
+  config,
+  lib,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -9,7 +14,11 @@
   ];
 
   options.myOptions.desktop = lib.mkOption {
-    type = lib.types.enum [ "hyprland" "cosmic" "none" ];
+    type = lib.types.enum [
+      "hyprland"
+      "cosmic"
+      "none"
+    ];
     default = "hyprland";
     description = "Desktop environment to install.";
   };

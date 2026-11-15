@@ -1,4 +1,4 @@
-{config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
   programs.hyprland = {
@@ -17,4 +17,3 @@
     ];
   };
 }
-

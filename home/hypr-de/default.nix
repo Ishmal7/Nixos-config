@@ -1,6 +1,6 @@
-{lib, osConfig, ...}:
+{ lib, osConfig, ... }:
 {
-  config = lib.mkIf(osConfig.myOptions.desktop == "hyprland"){
+  config = lib.mkIf (osConfig.myOptions.desktop == "hyprland") {
 
     wayland.windowManager.hyprland = {
       enable = true;
@@ -10,5 +10,5 @@
       configType = "lua"; # 🌟 Explicitly targeting modern Hyprland Lua structures
       extraConfig = builtins.readFile ./hyprland.lua;
     };
-  };  
+  };
 }

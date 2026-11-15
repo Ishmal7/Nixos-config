@@ -1,7 +1,15 @@
 # lib/mkHost.nix
-{ inputs, lib, root }:
+{
+  inputs,
+  lib,
+  root,
+}:
 
-name: { system ? "x86_64-linux", users }:
+name:
+{
+  system ? "x86_64-linux",
+  users,
+}:
 
 inputs.nixpkgs.lib.nixosSystem {
   inherit system;

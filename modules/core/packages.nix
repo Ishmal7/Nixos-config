@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
   cfg = config.myOptions.packages;
@@ -8,8 +13,8 @@ in
     utilities = lib.mkBoolOpt true;
     apps = lib.mkBoolOpt true;
   };
-	
-  config.environment.systemPackages = 
+
+  config.environment.systemPackages =
     lib.optionals (cfg.utilities) [
       pkgs.age
       pkgs.bat
@@ -26,8 +31,8 @@ in
       pkgs.tree
       pkgs.unzip
       pkgs.upower
-      pkgs.wget 
-    ]  
+      pkgs.wget
+    ]
     ++ lib.optionals (cfg.apps) [
       pkgs.alacritty
       pkgs.firefox

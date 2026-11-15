@@ -12,7 +12,7 @@
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };   
+    };
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
@@ -25,39 +25,48 @@
     };
   };
 
-  outputs = { self, nixpkgs, treefmt-nix, ... }@inputs:
-  let
-    # Extend the lib nixpkgs with custom helpers in ./lib/default
-    lib = nixpkgs.lib // (import ./lib { lib = nixpkgs.lib; });
+  outputs =
+    {
+      self,
+      nixpkgs,
+      treefmt-nix,
+      ...
+    }@inputs:
+    let
+      # Extend the lib nixpkgs with custom helpers in ./lib/default
+      lib = nixpkgs.lib // (import ./lib { lib = nixpkgs.lib; });
 
-    # mkHost with inputs and libs already included
-    mkHost = import ./lib/mkHost.nix { inherit inputs lib; root = ./.; };
+      # mkHost with inputs and libs already included
+      mkHost = import ./lib/mkHost.nix {
+        inherit inputs lib;
+        root = ./.;
+      };
 
-    hosts = lib.filterAttrs
-      (name: type: type == "directory" && builtins.pathExists ./hosts/${name}/default.nix)
-      (builtins.readDir ./hosts);
+      hosts = lib.filterAttrs (
+        name: type: type == "directory" && builtins.pathExists ./hosts/${name}/default.nix
+      ) (builtins.readDir ./hosts);
 
-    # defaults for every host; an optional hosts/<name>/meta.nix can override them
-    hostArgs = name:
-      let metaFile = ./hosts/${name}/meta.nix;
-      in { users = [ "james" ]; }
-         // lib.optionalAttrs (builtins.pathExists metaFile) (import metaFile);
+      # defaults for every host; an optional hosts/<name>/meta.nix can override them
+      hostArgs =
+        name:
+        let
+          metaFile = ./hosts/${name}/meta.nix;
+        in
+        { users = [ "james" ]; } // lib.optionalAttrs (builtins.pathExists metaFile) (import metaFile);
 
-    systems = [ "x86_64-linux" ];
-    eachSystem = nixpkgs.lib.genAttrs systems;
-    treefmtEval = eachSystem (
-      system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
-    );
-  in {
-    formatter = eachSystem (
-      system: treefmtEval.${system}.config.build.wrapper
-    );
+      systems = [ "x86_64-linux" ];
+      eachSystem = nixpkgs.lib.genAttrs systems;
+      treefmtEval = eachSystem (
+        system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
+      );
+    in
+    {
+      formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
 
-    checks = eachSystem (system: {
-      formatting = treefmtEval.${system}.config.build.check self;
-    });
+      checks = eachSystem (system: {
+        formatting = treefmtEval.${system}.config.build.check self;
+      });
 
-    nixosConfigurations = lib.mapAttrs (name: _: mkHost name (hostArgs name)) hosts;
-  };
+      nixosConfigurations = lib.mapAttrs (name: _: mkHost name (hostArgs name)) hosts;
+    };
 }
-

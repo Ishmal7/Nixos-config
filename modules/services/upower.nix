@@ -1,6 +1,5 @@
-{config, pkgs, ...}:
+{ config, pkgs, ... }:
 
 {
   services.upower.enable = true;
 }
-

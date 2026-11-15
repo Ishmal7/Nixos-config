@@ -1,4 +1,9 @@
-{ pkgs, config, lib, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 {
   config = lib.mkIf (config.myOptions.desktop == "hyprland") {
     environment.systemPackages = with pkgs; [

@@ -1,4 +1,9 @@
-{config, pkgs, osConfig, ...}:
+{
+  config,
+  pkgs,
+  osConfig,
+  ...
+}:
 
 {
   programs.git = {
@@ -8,7 +13,6 @@
       format = "ssh";
       key = osConfig.sops.secrets.github.path;
     };
-
 
     settings = {
       init.defaultBranch = "main";

@@ -1,20 +1,20 @@
-{lib, osConfig, ... }:
-  #  ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██╗     ██╗ █████╗
-  #  ████╗  ██║██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██║     ██║██╔══██╗
-  #  ██╔██╗ ██║██║   ██║██║        ██║   ███████║██║     ██║███████║
-  #  ██║╚██╗██║██║   ██║██║        ██║   ██╔══██║██║     ██║██╔══██║
-  #  ██║ ╚████║╚██████╔╝╚██████╗   ██║   ██║  ██║███████╗██║██║  ██║
-  #  ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═╝
-  #            noctalia v5 · glass rice · wallpaper-driven colors
-  #            https://docs.noctalia.dev/v5
+{ lib, osConfig, ... }:
+#  ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██╗     ██╗ █████╗
+#  ████╗  ██║██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██║     ██║██╔══██╗
+#  ██╔██╗ ██║██║   ██║██║        ██║   ███████║██║     ██║███████║
+#  ██║╚██╗██║██║   ██║██║        ██║   ██╔══██║██║     ██║██╔══██║
+#  ██║ ╚████║╚██████╔╝╚██████╗   ██║   ██║  ██║███████╗██║██║  ██║
+#  ╚═╝  ╚═══╝ ╚═════╝  ╚═════╝   ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═╝
+#            noctalia v5 · glass rice · wallpaper-driven colors
+#            https://docs.noctalia.dev/v5
 {
   config = lib.mkIf (osConfig.myOptions.desktop == "hyprland") {
 
     programs.noctalia = {
       enable = true;
-  
+
       settings = {
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ SHELL — glass, shadows, silky animations              ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -27,17 +27,17 @@
           clipboard_auto_paste = "off";
           time_format = "{:%I:%M %p}";
           date_format = "%A, %d %B";
-  
+
           animation = {
             enabled = true;
             speed = 1.0;
           };
-  
+
           shadow = {
             direction = "down";
             alpha = 0.65;
           };
-  
+
           # frosted-glass panels, floating off the bar
           panel = {
             transparency_mode = "glass";
@@ -53,20 +53,20 @@
             floating_offset = 10;
             open_near_click_control_center = true;
           };
-  
+
           launcher = {
             app_grid = true;
             categories = true;
             show_icons = true;
             sort_by_usage = true;
           };
-  
+
           # rounded screen corners, faux-CRT style
           screen_corners = {
             enabled = false;
             size = 12;
           };
-  
+
           screenshot = {
             save_to_file = true;
             copy_to_clipboard = true;
@@ -74,7 +74,7 @@
             directory = "~/Pictures/Screenshots";
           };
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ THEME — colors ripped live from the wallpaper         ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -96,7 +96,7 @@
             ];
           };
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ WALLPAPER — animated transitions                      ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -116,25 +116,25 @@
           edge_smoothness = 0.3;
           transition_on_startup = true;
         };
-  
+
         weather = {
           enabled = true;
           unit = "celsius";
           effects = true;
         };
-  
+
         location = {
           auto_locate = false;
           address = "Watertown, Ma";
         };
-  
+
         nightlight = {
           enabled = true;
           force = false;
           temperature_day = 4300;
           temperature_night = 3800;
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ NOTIFICATIONS + OSD — frosted toasts, side sliders    ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -145,7 +145,7 @@
           offset_x = 16;
           offset_y = 12;
         };
-  
+
         osd = {
           orientation = "vertical";
           position_vertical = "center_right";
@@ -154,20 +154,20 @@
           offset_x = 16;
           offset_y = 12;
         };
-  
+
         audio = {
           enable_overdrive = false;
         };
-  
+
         brightness = {
           enable_ddcutil = false;
         };
-  
+
         # built-in low-battery warning fires at this percentage
         battery = {
           warning_threshold = 30;
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ LOCK SCREEN — blurred live desktop snapshot           ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -177,7 +177,7 @@
           blur_intensity = 0.8;
           tint_intensity = 0.4;
         };
-  
+
         idle = {
           behavior = {
             "screen-off" = {
@@ -198,7 +198,7 @@
             };
           };
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ HOT CORNERS — flick the mouse, run the shell          ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -217,7 +217,7 @@
             action = "window_switcher";
           };
         };
-  
+
         control_center = {
           shortcuts = [
             { type = "wifi"; }
@@ -228,7 +228,7 @@
             { type = "wallpaper"; }
           ];
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ DOCK — macOS-style, magnifying, auto-hiding           ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -252,17 +252,17 @@
           show_dots = true;
           launcher_position = "start";
           launcher_icon = "grid-dots";
-  	pinned = [
-  	  "Alacritty"
-  	  "firefox"
-  	  "code"
-  	  "yazi"
-  	  "spotify"
-  	  "Obsidian"
-  	  "steam"
-  	];
+          pinned = [
+            "Alacritty"
+            "firefox"
+            "code"
+            "yazi"
+            "spotify"
+            "Obsidian"
+            "steam"
+          ];
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ BAR — glass strip, 2px off the top, grouped w/ air    ║
         # ║                                                          ║
@@ -284,7 +284,7 @@
             auto_hide = false;
             reserve_space = true;
             font_weight = 600;
-  
+
             start = [
               "control-center"
               "gap"
@@ -295,10 +295,10 @@
               "gap"
               "active_window"
             ];
-            center = [ 
-  	    "workspaces"
-  	    "battery"
-  	  ];
+            center = [
+              "workspaces"
+              "battery"
+            ];
             end = [
               "media"
               "media_viz"
@@ -320,7 +320,7 @@
             ];
           };
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ WIDGETS — per-widget tuning                           ║
         # ╚══════════════════════════════════════════════════════════╝
@@ -330,25 +330,25 @@
             custom_image = "${config.programs.noctalia.package}/share/noctalia/assets/images/distros/nixos.svg";
             custom_image_colorize = true;
           };
-  
+
           clock = {
             format = "{:%H:%M:%S}  󰃭 {:%a %d %b}";
             tooltip_format = "{:%A, %d %B %Y — %I:%M:%S %p}";
             color = "primary";
           };
-  
+
           weather = {
             show_condition = true;
             show_temperature = true;
             color = "tertiary";
           };
-  
+
           # breathing room between widget groups
           gap = {
             type = "spacer";
             length = 16;
           };
-  
+
           # song + album art, vanishes when nothing plays
           media = {
             min_length = 80;
@@ -357,7 +357,7 @@
             title_scroll = "always";
             hide_when_no_media = true;
           };
-  
+
           # mini cava-style bars glued to the media block
           media_viz = {
             type = "audio_visualizer";
@@ -369,17 +369,17 @@
             color_1 = "primary";
             color_2 = "tertiary";
           };
-  
+
           active_window = {
             display = "icon_and_text";
             max_length = 300;
             title_scroll = "on_hover";
             color = "secondary";
           };
-  
+
           workspaces = {
             label_source = "name";
-  	  show_labels = true;
+            show_labels = true;
             max_label_chars = 10;
             labels_only_when_occupied = true;
             focused_color = "primary";
@@ -389,11 +389,11 @@
             active_pill_size = 2.4;
             hide_when_empty = true;
           };
-  
+
           tray = {
             drawer = true;
           };
-  
+
           # icon-only stats — hover for the full system readout
           cpu = {
             type = "sysmon";
@@ -402,7 +402,7 @@
             show_value = false;
             highlight_color = "error";
           };
-  
+
           ram = {
             type = "sysmon";
             stat = "ram_pct";
@@ -410,33 +410,33 @@
             show_value = false;
             highlight_color = "error";
           };
-  
+
           # label = connected SSID; speeds live in the hover tooltip
           network = {
             show_label = true;
           };
-  
+
           microphone = {
             type = "volume";
             device = "input";
             mute_color = "error";
           };
-  
+
           battery = {
             display_mode = "graphic";
             show_label = true;
             warning_color = "error";
           };
-  
+
           notifications = {
             hide_when_no_unread = false;
           };
-  
+
           session = {
             icon_color = "error";
           };
         };
-  
+
         # ╔══════════════════════════════════════════════════════════╗
         # ║  ✦ DESKTOP WIDGETS — art on the wallpaper layer          ║
         # ║       big clock ✚ weather card ✚ audio rings             ║
@@ -448,7 +448,7 @@
             "weather_card"
             "viz_floor"
           ];
-  
+
           widget = {
             clock_hero = {
               type = "clock";
@@ -464,7 +464,7 @@
                 background_opacity = 0.0;
               };
             };
-  
+
             weather_card = {
               type = "weather";
               output = "eDP-1";
@@ -476,7 +476,7 @@
                 forecast_days = 3;
               };
             };
-  
+
             # wide linear bars along the bottom (fancy_* is radial-only)
             viz_floor = {
               type = "fancy_audio_visualizer";
@@ -500,4 +500,4 @@
       };
     };
   };
-}  
+}

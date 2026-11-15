@@ -19,8 +19,12 @@ let
 in
 {
   # Each mount has its own group so access can be granted independently.
-  users.groups.truenas-personal = { gid = 3000; };
-  users.groups.truenas-media = { gid = 3001; };
+  users.groups.truenas-personal = {
+    gid = 3000;
+  };
+  users.groups.truenas-media = {
+    gid = 3001;
+  };
 
   fileSystems."/mnt/truenas/personal" = {
     device = "//192.168.0.158/personal_data";

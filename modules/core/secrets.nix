@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: 
+{ config, pkgs, ... }:
 
 {
   # Ensure sops knows where your master encrypted file is
@@ -8,7 +8,7 @@
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
   };
 
-  # Truenas SMB SHare 
+  # Truenas SMB SHare
   sops.secrets.truenas_smb = {
     mode = "0600";
   };
@@ -21,4 +21,3 @@
     mode = "400";
   };
 }
-

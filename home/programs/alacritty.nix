@@ -1,7 +1,8 @@
 { ... }:
 let
   color = import ./color.nix;
-in {
+in
+{
   programs.alacritty = {
     enable = true;
     theme = "marine_dark";
@@ -14,11 +15,11 @@ in {
           foreground = color.foreground;
         };
         cursor = {
-          text   = color.background;
+          text = color.background;
           cursor = color.foreground;
         };
         selection = {
-          text       = color.background;
+          text = color.background;
           background = color.foreground;
         };
         normal = color.normal;

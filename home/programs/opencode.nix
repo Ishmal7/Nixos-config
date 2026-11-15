@@ -26,25 +26,25 @@
           models = {
             "gemma-4-26B-A4B-it-64k" = {
               name = "gemma-4-26B-A4B-it";
-	      limit = {
-	        context = 65536;
-		#output = 8192;
-	      };
+              limit = {
+                context = 65536;
+                #output = 8192;
+              };
             };
             "qwen3.5:9b-64k" = {
               name = "qwen3.5:9b-64k";
-	      limit = {
-	        context = 131072;
-		output = 8192;
-	      };
+              limit = {
+                context = 131072;
+                output = 8192;
+              };
             };
-	    "qwen3.8:27b-64k" = {
-	      name = "qwen3.8:27b-64k";
-	      limit = {
-	        context = 32678;
-		output = 8192;
-	      };
-	    };
+            "qwen3.8:27b-64k" = {
+              name = "qwen3.8:27b-64k";
+              limit = {
+                context = 32678;
+                output = 8192;
+              };
+            };
           };
         };
       };
