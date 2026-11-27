@@ -7,6 +7,7 @@
     ./vpn.nix
     ./transmission.nix
     ./proxy.nix
+    ./arr.nix
   ];
 
   options.myOptions.media = {
