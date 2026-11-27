@@ -4,6 +4,7 @@
   imports = [
     inputs.vpn-confinement.nixosModules.default
     ./secrets.nix
+    ./vpn.nix
   ];
 
   options.myOptions.media = {
