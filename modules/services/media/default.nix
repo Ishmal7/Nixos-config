@@ -1,14 +1,11 @@
-{ lib, inputs, ... }:
+{ config, lib, inputs, pkgs, ... }@args:
 
+let
+  cfg = config.myOptions.media;
+in
 {
   imports = [
     inputs.vpn-confinement.nixosModules.default
-    ./secrets.nix
-    ./vpn.nix
-    ./transmission.nix
-    ./proxy.nix
-    ./arr.nix
-    ./shelfmark.nix
   ];
 
   options.myOptions.media = {
@@ -20,4 +17,15 @@
       description = "Root path of the TrueNAS media share.";
     };
   };
+
+  config = lib.mkIf cfg.enable (
+    lib.mkMerge [
+      (import ./secrets.nix args).config
+      (import ./vpn.nix args).config
+      (import ./transmission.nix args).config
+      (import ./proxy.nix args).config
+      (import ./arr.nix args).config
+      (import ./shelfmark.nix args).config
+    ]
+  );
 }
