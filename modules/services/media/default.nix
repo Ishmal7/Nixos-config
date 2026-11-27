@@ -5,6 +5,7 @@
     inputs.vpn-confinement.nixosModules.default
     ./secrets.nix
     ./vpn.nix
+    ./transmission.nix
   ];
 
   options.myOptions.media = {
