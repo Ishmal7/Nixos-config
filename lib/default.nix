@@ -28,9 +28,4 @@ in
       inherit default description;
       type = types.bool;
     };
-
-  mkIf = condition: content: {
-    _type = "if";
-    inherit condition content;
-  };
 }

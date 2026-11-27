@@ -1,49 +1,50 @@
-{ pkgs, ... }:
+{ config, lib, ... }:
 
 {
-  programs.opencode = {
-    # enable = true;
+  options.myOptions.opencode.ollamaUrl = lib.mkOption {
+    type = lib.types.str;
+    default = "http://192.168.0.156:11434/v1";
+    description = "Base URL for the Ollama OpenAI-compatible API used by OpenCode.";
+  };
 
-    # OpenCode V2 (2.1.4; git-backed plugins such as Superpowers require >= 2.0.4).
-    # Installed through the desktop package on this machine.
-    # package = pkgs.opencode-desktop;
+  config = {
+    programs.opencode = {
+      enable = true;
 
-    settings = {
-      # Superpowers: https://github.com/obra/superpowers
-      # Install docs: https://github.com/obra/superpowers/blob/main/.opencode/INSTALL.md
-      # OpenCode V2 (2.0.4 and later) uses the `plugins` key for git-backed plugin specs.
-      plugins = [
-        "superpowers@git+https://github.com/obra/superpowers.git"
-      ];
+      # opencode-desktop is installed in users/james/home.nix.
+      # Keep Home Manager to config generation only.
+      package = null;
 
-      provider = {
-        ollama = {
-          npm = "@ai-sdk/openai-compatible";
+      settings = {
+        plugins = [
+          "superpowers@git+https://github.com/obra/superpowers.git"
+        ];
+
+        # Built-in Ollama provider. OpenCode discovers /api/tags and /api/show
+        # from this base URL.
+        providers.ollama = {
           name = "Ollama";
-          options = {
-            baseURL = "http://192.168.0.156:11434/v1";
-          };
+          settings.baseURL = config.myOptions.opencode.ollamaUrl;
+
           models = {
-            "gemma-4-26B-A4B-it-64k" = {
-              name = "gemma-4-26B-A4B-it";
-              limit = {
-                context = 65536;
-                #output = 8192;
-              };
+            "gemma-4-26B-A4B-it" = {
+              modelID = "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M";
+              name = "Gemma 4 26B A4B";
+              limit.context = 65536;
             };
-            "qwen3.5:9b-64k" = {
-              name = "qwen3.5:9b-64k";
-              limit = {
-                context = 131072;
-                output = 8192;
-              };
+
+            "qwen3.5-9b" = {
+              modelID = "qwen3.5:9b";
+              name = "Qwen 3.5 9B";
+              limit.context = 131072;
+              # limit.output = 8192;
             };
-            "qwen3.8:27b-64k" = {
-              name = "qwen3.8:27b-64k";
-              limit = {
-                context = 32678;
-                output = 8192;
-              };
+
+            "qwen3.8-27b" = {
+              modelID = "qwen3.8:27b";
+              name = "Qwen 3.8 27B";
+              limit.context = 32768;
+              # limit.output = 8192;
             };
           };
         };
