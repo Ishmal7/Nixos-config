@@ -18,6 +18,9 @@ in
     };
   };
 
+  # The six submodules called below must remain config-only: only their
+  # `config` attribute is consumed here. Declare options in this file, not in
+  # those submodules, or they will be silently ignored.
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
       (import ./secrets.nix args).config
