@@ -10,7 +10,10 @@ in
       namespaces.downloads = {
         enable = true;
         wireguard.interface = "wg-downloads";
-        dns.servers = [ "103.86.96.100" "103.86.99.100" ];
+        dns.servers = [
+          "103.86.96.100"
+          "103.86.99.100"
+        ];
         publishToHost.tcp = [ 9091 ];
       };
     };

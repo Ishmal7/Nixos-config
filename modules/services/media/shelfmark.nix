@@ -40,7 +40,10 @@ in
         User = "shelfmark";
         Group = "truenas-media";
         UMask = lib.mkForce "0007";
-        ReadWritePaths = [ "${root}/media/books" "${root}/media/Downloads" ];
+        ReadWritePaths = [
+          "${root}/media/books"
+          "${root}/media/Downloads"
+        ];
         Restart = "on-failure";
         RestartSec = "30s";
       };
