@@ -8,6 +8,7 @@
     ./transmission.nix
     ./proxy.nix
     ./arr.nix
+    ./shelfmark.nix
   ];
 
   options.myOptions.media = {
