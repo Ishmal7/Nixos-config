@@ -23,6 +23,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    vpn-confinement = {
+      url = "github:nix-forge/vpn-confinement";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
