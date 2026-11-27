@@ -15,6 +15,7 @@
   myOptions = {
     desktop = "cosmic";
     packages.apps = true;
+    media.enable = true;
     hardware.nvidia.enable = false;
     hardware.displaylink.enable = true;
   };

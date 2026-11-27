@@ -7,5 +7,6 @@
     ./ssh.nix
     ./steam.nix
     ./upower.nix
+    ./media
   ];
 }

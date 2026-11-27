@@ -1,0 +1,17 @@
+{ lib, inputs, ... }:
+
+{
+  imports = [
+    inputs.vpn-confinement.nixosModules.default
+  ];
+
+  options.myOptions.media = {
+    enable = lib.mkEnableOption "NUC media stack";
+
+    mediaRoot = lib.mkOption {
+      type = lib.types.str;
+      default = "/mnt/truenas/media";
+      description = "Root path of the TrueNAS media share.";
+    };
+  };
+}
