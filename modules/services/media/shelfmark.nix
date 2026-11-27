@@ -5,7 +5,7 @@ let
   root = cfg.mediaRoot;
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     services.shelfmark = {
       enable = true;
       openFirewall = true;

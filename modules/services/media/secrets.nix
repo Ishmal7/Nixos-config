@@ -1,11 +1,10 @@
-{ config, lib, ... }:
+{ config, ... }:
 
 let
-  cfg = config.myOptions.media;
   mediaSecrets = ../../../secrets/media.yaml;
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     sops.secrets = {
       nordvpn_wg_private_key = {
         sopsFile = mediaSecrets;

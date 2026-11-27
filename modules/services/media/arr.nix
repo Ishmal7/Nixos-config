@@ -1,10 +1,7 @@
-{ config, lib, ... }:
+{ config, ... }:
 
-let
-  cfg = config.myOptions.media;
-in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     services.prowlarr = {
       enable = true;
       openFirewall = true;

@@ -1,11 +1,10 @@
-{ config, lib, ... }:
+{ config, ... }:
 
 let
-  cfg = config.myOptions.media;
   ns = config.services.vpnConfinement.namespaces.downloads;
 in
 {
-  config = lib.mkIf cfg.enable {
+  config = {
     services.nginx = {
       enable = true;
       virtualHosts.transmission = {
