@@ -20,4 +20,10 @@
     owner = "james";
     mode = "400";
   };
+
+  #Nord Accout Secret
+  sops.secrets.nord_token = {
+    sopsFile = ../../secrets/nord.yaml;
+    mode = "0600";
+  };
 }

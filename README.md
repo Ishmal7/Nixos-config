@@ -55,6 +55,14 @@ First NixOS config
 │   └── services
 │       ├── cups.nix
 │       ├── default.nix
+│       ├── media
+│       │   ├── arr.nix
+│       │   ├── default.nix
+│       │   ├── proxy.nix
+│       │   ├── secrets.nix
+│       │   ├── shelfmark.nix
+│       │   ├── transmission.nix
+│       │   └── vpn.nix
 │       ├── ssh.nix
 │       ├── steam.nix
 │       ├── tailscale.nix
@@ -62,10 +70,12 @@ First NixOS config
 ├── README.md
 ├── secrets
 │   ├── github.yaml
-│   └── Nas.yaml
+│   ├── media.yaml
+│   ├── Nas.yaml
+│   └── nord.yaml
+├── treefmt.nix
 └── users
     └── james
         ├── default.nix
         └── home.nix
-
 ```

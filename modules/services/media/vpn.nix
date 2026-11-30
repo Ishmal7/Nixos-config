@@ -16,7 +16,7 @@
     };
 
     networking.wireguard.interfaces.wg-downloads = {
-      privateKeyFile = config.sops.secrets.nordvpn_wg_private_key.path;
+      privateKeyFile = config.sops.secrets.nord_token.path;
       ips = [ "10.0.0.2/32" ];
       peers = [
         {
