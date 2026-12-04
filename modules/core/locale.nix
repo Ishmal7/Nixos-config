@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 {
 
+  # XKB also feeds Xwayland and the greeter, so the layout still matters on a Wayland-only host.
   services.xserver.xkb = {
     layout = "us";
     variant = "";

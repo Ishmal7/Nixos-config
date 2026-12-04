@@ -18,6 +18,7 @@ in
     # Recommended Optimization from NixOS wiki
     services.system76-scheduler.enable = true;
 
+    # Inert while programs.firefox.enable is false (Firefox comes from packages.nix); enable the module for this to apply.
     programs.firefox.preferences = {
       # disable libadwaita theming for Firefox
       "widget.gtk.libadwaita-colors.enabled" = false;

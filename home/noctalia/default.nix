@@ -1,4 +1,9 @@
-{ lib, config, osConfig, ... }:
+{
+  lib,
+  config,
+  osConfig,
+  ...
+}:
 #  ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██╗     ██╗ █████╗
 #  ████╗  ██║██╔═══██╗██╔════╝╚══██╔══╝██╔══██╗██║     ██║██╔══██╗
 #  ██╔██╗ ██║██║   ██║██║        ██║   ███████║██║     ██║███████║
@@ -22,8 +27,10 @@
           font_family = "JetBrainsMono Nerd Font";
           corner_radius_scale = 1.2;
           avatar_path = "~/.face";
+          # No usage data leaves the machine.
           telemetry_enabled = false;
           clipboard_enabled = true;
+          # Prevents clipboard contents from being pasted into whatever window has focus.
           clipboard_auto_paste = "off";
           time_format = "{:%I:%M %p}";
           date_format = "%A, %d %B";
@@ -124,6 +131,7 @@
         };
 
         location = {
+          # Location is hardcoded, so weather works without sending the public IP to a geolocation service.
           auto_locate = false;
           address = "Watertown, Ma";
         };
@@ -160,6 +168,7 @@
         };
 
         brightness = {
+          # DDC/CI is for external monitors; the laptop panel uses the backlight instead.
           enable_ddcutil = false;
         };
 
@@ -234,6 +243,7 @@
         # ╚══════════════════════════════════════════════════════════╝
         dock = {
           enabled = false;
+          # Dock is disabled; the pinned app list below is therefore unused.
           position = "bottom";
           auto_hide = true;
           reserve_space = false;
@@ -451,6 +461,7 @@
 
           widget = {
             clock_hero = {
+              # Desktop widgets are pinned to eDP-1, so they vanish when only an external display is active.
               type = "clock";
               output = "eDP-1";
               cx = 1660.0;

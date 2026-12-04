@@ -2,6 +2,7 @@
 
 {
   config = {
+    # Prowlarr gets its API key from sops; Sonarr and Radarr have no auth here and rely on LAN-only exposure.
     services.prowlarr = {
       enable = true;
       openFirewall = true;
@@ -21,6 +22,7 @@
     };
 
     systemd.services.prowlarr = {
+      # Prowlarr reads a sops template at start; without this ordering it can come up with an empty key.
       after = [ "sops-install-secrets.service" ];
       wants = [ "sops-install-secrets.service" ];
     };

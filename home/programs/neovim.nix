@@ -20,11 +20,13 @@
       with pkgs.vimPlugins;
       [
         telescope-nvim
+        # withPlugins pins the parser set; languages not listed above are not built.
         nvim-treesitter-with-plugins
         nvim-web-devicons
         nvim-tree-lua
       ];
 
+    # Provides vi and vim shims that launch Neovim.
     viAlias = true;
     vimAlias = true;
 

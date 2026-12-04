@@ -5,6 +5,7 @@
 
   programs.ssh = {
     enable = true;
+    # Drops Home Manager's implicit host block so only the explicit entries below apply.
     enableDefaultConfig = false;
 
     settings."github.com" = {
@@ -17,9 +18,11 @@
     settings."*" = {
       AddKeysToAgent = "yes";
       Compression = false;
+      # No connection sharing, so each ssh invocation is independent.
       ControlMaster = "no";
       ControlPath = "~/.ssh/master-%r@%n:%p";
       ControlPersist = "no";
+      # Remote hosts cannot borrow the local agent; safer when hopping through untrusted machines.
       ForwardAgent = false;
       HashKnownHosts = false;
       ServerAliveCountMax = 3;

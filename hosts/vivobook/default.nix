@@ -14,6 +14,7 @@
     fsType = "ntfs";
     options = [
       "defaults"
+      # Keeps boot working when the Windows NTFS partition is absent or dirty.
       "nofail"
     ];
   };
@@ -24,10 +25,13 @@
   myOptions = {
     desktop = "hyprland";
     packages.apps = true;
+    # Pulls in Steam, gamemode, and 32-bit graphics from services/steam.nix.
     gaming.enable = true;
     hardware.nvidia = {
       enable = true;
+      # 580 is the last branch supporting Pascal (MX250); newer branches drop the GPU.
       driver = "legacy_580";
+      # Open modules need Turing or newer; the MX250 is Pascal, so the proprietary module is required.
       open = false;
     };
     hardware.displaylink.enable = true;

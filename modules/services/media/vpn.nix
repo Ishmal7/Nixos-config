@@ -7,22 +7,31 @@
       namespaces.downloads = {
         enable = true;
         wireguard.interface = "wg-downloads";
+        # NordVPN's own resolvers. Strict mode writes these into the
+        # namespace-local resolv.conf, so DNS never leaves the tunnel.
         dns.servers = [
           "103.86.96.100"
           "103.86.99.100"
         ];
+        # Nord hands out a hostname endpoint. Allow it and re-resolve it
+        # periodically so a Nord IP change does not silently kill the tunnel.
+        wireguard.allowHostnameEndpoints = true;
+        # Adds a host-veth ingress rule for RPC; it is not a LAN listener.
         publishToHost.tcp = [ 9091 ];
       };
     };
 
     networking.wireguard.interfaces.wg-downloads = {
       privateKeyFile = config.sops.secrets.nord_token.path;
-      ips = [ "10.0.0.2/32" ];
+      ips = [ "10.5.0.2/16" ];
+      dynamicEndpointRefreshSeconds = 300;
       peers = [
         {
-          publicKey = "82mHWUiLcZUtgHut8zeEdb9Phu4AMg3b1vU6uQo2IT4=";
-          endpoint = "192.0.2.1:51820";
+          publicKey = "tghi121cUWpbbgOkzoiPBHQNgq8cIVPufTpKnH6uPz0=";
+          endpoint = "boston.us.wg.nordhold.net:51820";
+          # Default route inside the namespace, so every download connection leaves through Nord.
           allowedIPs = [ "0.0.0.0/0" ];
+          # Keeps the NAT mapping alive so the tunnel survives idle periods behind the home router.
           persistentKeepalive = 25;
         }
       ];

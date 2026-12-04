@@ -10,15 +10,18 @@ let
 in
 {
   options.myOptions.packages = {
+    # Both toggles default on, so a new host installs the full desktop app set unless it overrides packages.apps.
     utilities = lib.mkBoolOpt true;
     apps = lib.mkBoolOpt true;
   };
 
   config.environment.systemPackages =
     lib.optionals (cfg.utilities) [
+      # CLI for creating and decrypting sops files; the host age identity lives at /etc/ssh/ssh_host_ed25519_key.
       pkgs.age
       pkgs.bat
       pkgs.btop
+      # Required by mount.nix; without it the CIFS mounts fail at activation, not at build.
       pkgs.cifs-utils
       pkgs.curl
       pkgs.fastfetch

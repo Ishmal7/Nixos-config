@@ -1,4 +1,10 @@
-{ config, lib, inputs, pkgs, ... }@args:
+{
+  config,
+  lib,
+  inputs,
+  pkgs,
+  ...
+}@args:
 
 let
   cfg = config.myOptions.media;
@@ -9,8 +15,10 @@ in
   ];
 
   options.myOptions.media = {
+    # Defaults to false, so importing this folder on a host enables nothing until the option is set.
     enable = lib.mkEnableOption "NUC media stack";
 
+    # Single source of truth for paths; transmission, shelfmark, and the CIFS mount all derive from this.
     mediaRoot = lib.mkOption {
       type = lib.types.str;
       default = "/mnt/truenas/media";

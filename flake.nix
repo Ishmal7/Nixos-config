@@ -47,6 +47,7 @@
         root = ./.;
       };
 
+      # Hosts are discovered from directories under hosts/ that contain default.nix, so adding a machine needs no flake edit.
       hosts = lib.filterAttrs (
         name: type: type == "directory" && builtins.pathExists ./hosts/${name}/default.nix
       ) (builtins.readDir ./hosts);
@@ -57,6 +58,7 @@
         let
           metaFile = ./hosts/${name}/meta.nix;
         in
+        # Every host defaults to james; hosts/<name>/meta.nix can override users without touching this file.
         { users = [ "james" ]; } // lib.optionalAttrs (builtins.pathExists metaFile) (import metaFile);
 
       systems = [ "x86_64-linux" ];
@@ -68,10 +70,12 @@
     {
       formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
 
+      # Only formatting is checked. There is no per-host toplevel build, so a host can fail eval and still pass nix flake check.
       checks = eachSystem (system: {
         formatting = treefmtEval.${system}.config.build.check self;
       });
 
+      # One nixosSystem per discovered host; hostArgs is evaluated per name so meta.nix stays host-local.
       nixosConfigurations = lib.mapAttrs (name: _: mkHost name (hostArgs name)) hosts;
     };
 }

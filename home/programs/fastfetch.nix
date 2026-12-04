@@ -3,6 +3,7 @@
     enable = true;
 
     settings = {
+      # Only for editor validation; fastfetch never fetches this URL at runtime.
       "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
 
       logo = {
@@ -127,6 +128,7 @@
           format = "┌─────────────────Uptime / Age / DT─────────────────┐";
         }
         {
+          # Runs a shell one-liner on every fastfetch launch; keep these local and cheap.
           type = "command";
           key = "  Age";
           keyColor = "magenta";

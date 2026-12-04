@@ -3,6 +3,7 @@
 {
   options.myOptions.opencode.ollamaUrl = lib.mkOption {
     type = lib.types.str;
+    # Points at the LAN Ollama box, not localhost; hosts without that box cannot use the provider.
     default = "http://192.168.0.156:11434/v1";
     description = "Base URL for the Ollama OpenAI-compatible API used by OpenCode.";
   };
@@ -16,6 +17,7 @@
       package = null;
 
       settings = {
+        # Fetched from git on first run, not pinned by the flake, so the plugin can change without a rebuild.
         plugins = [
           "superpowers@git+https://github.com/obra/superpowers.git"
         ];
@@ -30,6 +32,7 @@
             "gemma-4-26B-A4B-it" = {
               modelID = "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M";
               name = "Gemma 4 26B A4B";
+              # Declared context must stay within the model's trained window.
               limit.context = 65536;
             };
 
@@ -43,6 +46,7 @@
             "qwen3.8-27b" = {
               modelID = "qwen3.8:27b";
               name = "Qwen 3.8 27B";
+              # Matches the server's num_ctx; a larger value makes requests truncate silently.
               limit.context = 32768;
               # limit.output = 8192;
             };

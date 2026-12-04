@@ -15,12 +15,14 @@ in
           }
         ];
         locations."/" = {
+          # Host nginx forwards into the VPN namespace; Transmission itself is never reachable from the LAN.
           proxyPass = "http://${ns.derived.hostLink.nsAddressIPv4}:9091";
           extraConfig = "proxy_set_header Host localhost;";
         };
       };
     };
 
+    # Only the proxy port is opened; the namespace address stays unreachable from outside.
     networking.firewall.allowedTCPPorts = [ 9091 ];
   };
 }

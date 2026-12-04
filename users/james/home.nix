@@ -3,6 +3,7 @@
 {
   home.username = "james";
   home.homeDirectory = "/home/james";
+  # Home Manager migration anchor; bump only deliberately, since it can rewrite config formats.
   home.stateVersion = "26.11";
   home.packages = with pkgs; [
     deluge
@@ -10,6 +11,7 @@
     mgba
     obs-studio
     spotify
+    # Installed here because programs.opencode is config-only (package = null).
     opencode-desktop
   ];
 

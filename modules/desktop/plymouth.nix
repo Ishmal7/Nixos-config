@@ -14,12 +14,14 @@
         themePackages = with pkgs; [
           # By default we would install all themes
           (adi1090x-plymouth-themes.override {
+            # Override builds one theme; the default package would install the entire adi1090x set.
             selected_themes = [ "darth_vader" ];
           })
         ];
       };
 
       # Enable "Silent boot"
+      # Hides kernel messages behind the splash; pairs with quiet/splash and the zero bootloader timeout.
       consoleLogLevel = 3;
       kernelParams = [
         "quiet"
