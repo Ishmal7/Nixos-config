@@ -1,27 +1,57 @@
+# Catppuccin Mocha (https://catppuccin.com/palette).
 rec {
-  background = normal.black;
-  alt-background = bright.black;
-  foreground = bright.white;
-  alt-foreground = normal.white;
-  cursor = foreground;
+  base = "#1e1e2e";
+  mantle = "#181825";
+  crust = "#11111b";
+  surface0 = "#313244";
+  surface1 = "#45475a";
+  surface2 = "#585b70";
+  overlay0 = "#6c7086";
+  overlay1 = "#7f849c";
+  overlay2 = "#9399b2";
+  subtext0 = "#a6adc8";
+  subtext1 = "#bac2de";
+  text = "#cdd6f4";
+
+  rosewater = "#f5e0dc";
+  flamingo = "#f2cdcd";
+  pink = "#f5c2e7";
+  mauve = "#cba6f7";
+  red = "#f38ba8";
+  maroon = "#eba0ac";
+  peach = "#fab387";
+  yellow = "#f9e2af";
+  green = "#a6e3a1";
+  teal = "#94e2d5";
+  sky = "#89dceb";
+  sapphire = "#74c7ec";
+  blue = "#89b4fa";
+  lavender = "#b4befe";
+
+  background = base;
+  alt-background = mantle;
+  foreground = text;
+  alt-foreground = subtext1;
+  cursor = rosewater;
+
   normal = {
-    black = "#1a1a1a";
-    red = "#fb7e8e";
-    green = "#52ba40";
-    yellow = "#b0a800";
-    blue = "#5aaaf2";
-    magenta = "#ee80c0";
-    cyan = "#1db5c3";
-    white = "#c4bdaf";
+    black = surface1;
+    red = red;
+    green = green;
+    yellow = yellow;
+    blue = blue;
+    magenta = pink;
+    cyan = teal;
+    white = subtext1;
   };
   bright = {
-    black = "#18143d";
-    red = "#f69d6a";
-    green = "#88c400";
-    yellow = "#d7ae00";
-    blue = "#8cb4f0";
-    magenta = "#de99f0";
-    cyan = "#00ca9a";
-    white = "#e0e0e0";
+    black = surface2;
+    red = red;
+    green = green;
+    yellow = yellow;
+    blue = blue;
+    magenta = pink;
+    cyan = teal;
+    white = subtext0;
   };
 }

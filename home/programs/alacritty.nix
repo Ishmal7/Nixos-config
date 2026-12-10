@@ -5,7 +5,6 @@ in
 {
   programs.alacritty = {
     enable = true;
-    theme = "marine_dark";
     settings = {
       font.normal.family = "JetBrainsMono Nerd Font";
       # Transparency needs a compositor; without one Alacritty renders opaque.

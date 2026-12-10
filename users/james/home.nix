@@ -23,4 +23,6 @@
   ];
 
   programs.fzf.enable = true;
+  # Manages ~/.bashrc; starship's bash integration is injected into it automatically.
+  programs.bash.enable = true;
 }

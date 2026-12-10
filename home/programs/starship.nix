@@ -1,5 +1,7 @@
 { lib, pkgs, ... }:
-
+let
+  color = import ./color.nix;
+in
 {
   programs.starship = {
     enable = true;
@@ -7,8 +9,8 @@
       # "$schema" = "https://starship.rs/config-schema.json";
       add_newline = true;
       command_timeout = 500;
-      continuation_prompt = "[∙](bright-black) ";
-      format = "[](#9A348E)$username$hostname$localip$shlvl$singularity$kubernetes[](fg:#9A348E bg:#DA627D)$directory$vcsh[](fg:#DA627D bg:#FCA17D)$git_branch$git_commit$git_state$git_metrics$git_status$hg_branch[](fg:#86BBD8 bg:#06969A)$docker_context$package$buf[](fg:#FCA17D bg:#86BBD8)$c$cmake$cobol$container$daml$dart$deno$dotnet$elixir$elm$erlang$golang$haskell$helm$java$julia$kotlin$lua$nim$nodejs$ocaml$perl$php$pulumi$purescript$python$rlang$red$ruby$rust$scala$swift$terraform$vlang$vagrant$zig$nix_shell$conda$spack$memory_usage$aws$gcloud$openstack$azure$env_var$crystal$custom$sudo$cmd_duration$line_break$jobs$battery[](fg:#06969A bg:#33658A)$time$status$shell$character";
+      continuation_prompt = "[∙](${color.overlay1}) ";
+      format = "$username$hostname$localip$shlvl$singularity$kubernetes$directory$vcsh$git_branch$git_commit$git_state$git_metrics$git_status$hg_branch$docker_context$package$buf$c$cmake$cobol$container$daml$dart$deno$dotnet$elixir$elm$erlang$golang$haskell$helm$java$julia$kotlin$lua$nim$nodejs$ocaml$perl$php$pulumi$purescript$python$rlang$red$ruby$rust$scala$swift$terraform$vlang$vagrant$zig$nix_shell$conda$spack$memory_usage$aws$gcloud$openstack$azure$env_var$crystal$custom$sudo$cmd_duration$line_break$jobs$battery$time$status$shell$character";
       right_format = "";
       scan_timeout = 30;
 
@@ -22,7 +24,7 @@
         disabled = false;
         display = [
           {
-            style = "red bold";
+            style = "bold ${color.red}";
             threshold = 10;
           }
         ];
@@ -31,7 +33,7 @@
         format = "[$symbol ($version)]($style)";
         version_format = "v$raw";
         symbol = "";
-        style = "bold blue";
+        style = "bold ${color.blue}";
         disabled = false;
         detect_extensions = [ ];
         detect_files = [
@@ -44,7 +46,7 @@
       c = {
         format = "[$symbol($version(-$name) )]($style)";
         version_format = "v$raw";
-        style = "fg:149 bold bg:#86BBD8";
+        style = "bold ${color.blue}";
         symbol = " ";
         disabled = false;
         detect_extensions = [
@@ -70,16 +72,16 @@
       };
       character = {
         format = "$symbol ";
-        vicmd_symbol = "[❮](bold green)";
+        vicmd_symbol = "[❮](bold ${color.mauve})";
         disabled = false;
-        success_symbol = "[➜](bold green) ";
-        error_symbol = "[✗](bold red) ";
+        success_symbol = "[➜](bold ${color.green}) ";
+        error_symbol = "[✗](bold ${color.red}) ";
       };
 
       cmd_duration = {
         min_time = 2000;
         format = "⏱ [$duration]($style) ";
-        style = "yellow bold";
+        style = "bold ${color.yellow}";
         show_milliseconds = false;
         disabled = false;
         show_notifications = false;
@@ -89,7 +91,7 @@
       container = {
         format = "[$symbol [$name]]($style) ";
         symbol = "⬢";
-        style = "red bold dimmed";
+        style = "bold ${color.red} dimmed";
         disabled = false;
       };
       directory = {
@@ -98,9 +100,9 @@
         format = "[$path]($style)[$read_only]($read_only_style) ";
         home_symbol = "~";
         read_only = " ";
-        read_only_style = "red";
+        read_only_style = "${color.red}";
         repo_root_format = "[$before_root_path]($style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) ";
-        style = "cyan bold bg:#DA627D";
+        style = "bold ${color.blue}";
         truncate_to_repo = true;
         truncation_length = 3;
         truncation_symbol = "…/";
@@ -124,7 +126,7 @@
       };
       docker_context = {
         format = "[$symbol$context]($style) ";
-        style = "blue bold bg:#06969A";
+        style = "bold ${color.sapphire}";
         symbol = " ";
         only_with_files = true;
         disabled = false;
@@ -139,7 +141,7 @@
       git_branch = {
         format = "[$symbol$branch(:$remote_branch)]($style) ";
         symbol = " ";
-        style = "bold purple bg:#FCA17D";
+        style = "bold ${color.mauve}";
         truncation_length = 9223372036854775807;
         truncation_symbol = "…";
         only_attached = false;
@@ -150,15 +152,15 @@
       git_commit = {
         commit_hash_length = 7;
         format = "[($hash$tag)]($style) ";
-        style = "green bold";
+        style = "bold ${color.teal}";
         only_detached = true;
         disabled = false;
         tag_symbol = " 🏷  ";
         tag_disabled = true;
       };
       git_metrics = {
-        added_style = "bold green";
-        deleted_style = "bold red";
+        added_style = "bold ${color.green}";
+        deleted_style = "bold ${color.red}";
         only_nonzero_diffs = true;
         format = "([+$added]($added_style) )([-$deleted]($deleted_style) )";
         disabled = false;
@@ -173,7 +175,7 @@
         merge = "MERGING";
         rebase = "REBASING";
         revert = "REVERTING";
-        style = "bold yellow";
+        style = "bold ${color.yellow}";
       };
       git_status = {
         ahead = "🏎💨$count";
@@ -186,24 +188,24 @@
         ignore_submodules = false;
         modified = "📝";
         renamed = "👅";
-        staged = "[++$count](green)";
+        staged = "[++$count](${color.green})";
         stashed = "📦";
-        style = "red bold bg:#FCA17D";
+        style = "bold ${color.red}";
         untracked = "🤷";
         up_to_date = "✓";
       };
       hostname = {
         disabled = false;
-        format = "[$ssh_symbol](blue dimmed bold)[$hostname]($style) ";
+        format = "[$ssh_symbol](bold ${color.blue})[$hostname]($style) ";
         ssh_only = false;
-        style = "green dimmed bold";
+        style = "${color.subtext0}";
         trim_at = ".";
       };
       lua = {
         format = "[$symbol($version )]($style)";
         version_format = "v$raw";
         symbol = "🌙 ";
-        style = "bold blue";
+        style = "bold ${color.blue}";
         lua_binary = "lua";
         disabled = false;
         detect_extensions = [ "lua" ];
@@ -213,7 +215,7 @@
       memory_usage = {
         disabled = false;
         format = "$symbol[$ram( | $swap)]($style) ";
-        style = "white bold dimmed";
+        style = "${color.subtext1}";
         symbol = " ";
         # threshold = 75;
         threshold = -1;
@@ -221,9 +223,9 @@
       nix_shell = {
         format = "[$symbol$state( ($name))]($style) ";
         disabled = false;
-        impure_msg = "[impure](bold red)";
-        pure_msg = "[pure](bold green)";
-        style = "bold blue";
+        impure_msg = "[impure](bold ${color.red})";
+        pure_msg = "[pure](bold ${color.green})";
+        style = "bold ${color.blue}";
         symbol = " ";
       };
       python = {
@@ -235,7 +237,7 @@
         ];
         pyenv_prefix = "pyenv ";
         pyenv_version_name = true;
-        style = "yellow bold";
+        style = "bold ${color.yellow}";
         symbol = "🐍 ";
         version_format = "v$raw";
         disabled = false;
@@ -254,7 +256,7 @@
       rlang = {
         format = "[$symbol($version )]($style)";
         version_format = "v$raw";
-        style = "blue bold";
+        style = "bold ${color.blue}";
         symbol = "📐 ";
         disabled = false;
         detect_extensions = [
@@ -276,7 +278,7 @@
         ion_indicator = "ion";
         nu_indicator = "nu";
         powershell_indicator = "_";
-        style = "white bold";
+        style = "${color.subtext0}";
         tcsh_indicator = "tsh";
         unknown_indicator = "mystery shell";
         xonsh_indicator = "xsh";
@@ -293,7 +295,7 @@
         pipestatus_separator = "|";
         recognize_signal_code = true;
         signal_symbol = "⚡";
-        style = "bold red bg:blue";
+        style = "bold ${color.red}";
         success_symbol = "🟢 SUCCESS";
         symbol = "🔴 ";
         disabled = true;
@@ -301,13 +303,13 @@
       sudo = {
         format = "[as $symbol]($style)";
         symbol = "🧙 ";
-        style = "bold blue";
+        style = "bold ${color.yellow}";
         allow_windows = false;
         disabled = true;
       };
       time = {
         format = "[$symbol $time]($style) ";
-        style = "bold yellow bg:#33658A";
+        style = "bold ${color.peach}";
         use_12hr = false;
         disabled = false;
         utc_time_offset = "local";
@@ -318,8 +320,8 @@
       username = {
         format = "[$user]($style) ";
         show_always = true;
-        style_root = "red bold bg:#9A348E";
-        style_user = "yellow bold bg:#9A348E";
+        style_root = "bold ${color.red}";
+        style_user = "bold ${color.text}";
         disabled = false;
       };
     };
