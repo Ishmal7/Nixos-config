@@ -42,6 +42,7 @@ in
       pkgs.libreoffice
       pkgs.obsidian
       pkgs.quickshell
+      pkgs.starship
       pkgs.tela-icon-theme
       pkgs.thunar
       pkgs.vlc

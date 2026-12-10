@@ -13,7 +13,7 @@
 
   # Toggle settings
   myOptions = {
-    desktop = "cosmic";
+    desktop = "none";
     # The server still installs the full desktop app set because the default is on; set false to slim it.
     packages.apps = true;
     media.enable = true;

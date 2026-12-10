@@ -7,6 +7,7 @@
     ./git.nix
     ./neovim.nix
     ./ssh.nix
+    ./starship.nix
     ./opencode.nix
   ];
 }
