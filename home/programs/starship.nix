@@ -10,17 +10,17 @@ in
       add_newline = true;
       command_timeout = 500;
       continuation_prompt = "[∙](${color.overlay1}) ";
-      format = "$username$hostname$localip$shlvl$singularity$kubernetes$directory$vcsh$git_branch$git_commit$git_state$git_metrics$git_status$hg_branch$docker_context$package$buf$c$cmake$cobol$container$daml$dart$deno$dotnet$elixir$elm$erlang$golang$haskell$helm$java$julia$kotlin$lua$nim$nodejs$ocaml$perl$php$pulumi$purescript$python$rlang$red$ruby$rust$scala$swift$terraform$vlang$vagrant$zig$nix_shell$conda$spack$memory_usage$aws$gcloud$openstack$azure$env_var$crystal$custom$sudo$cmd_duration$line_break$jobs$battery$time$status$shell$character";
+      format = "$username$localip$shlvl$singularity$kubernetes$directory$vcsh$git_branch$git_commit$git_state$git_metrics$git_status$hg_branch$docker_context$package$buf$c$cmake$cobol$container$daml$dart$deno$dotnet$elixir$elm$erlang$golang$haskell$helm$java$julia$kotlin$lua$nim$nodejs$ocaml$perl$php$pulumi$purescript$python$rlang$red$ruby$rust$scala$swift$terraform$vlang$vagrant$zig$nix_shell$conda$spack$memory_usage$aws$gcloud$openstack$azure$env_var$crystal$custom$sudo$cmd_duration$line_break$jobs$battery$time$status$shell$character";
       right_format = "";
       scan_timeout = 30;
 
       battery = {
         format = "[$symbol$percentage]($style) ";
-        charging_symbol = " ";
-        discharging_symbol = " ";
-        empty_symbol = " ";
-        full_symbol = " ";
-        unknown_symbol = " ";
+        charging_symbol = " ";
+        discharging_symbol = " ";
+        empty_symbol = " ";
+        full_symbol = " ";
+        unknown_symbol = " ";
         disabled = false;
         display = [
           {
@@ -80,7 +80,7 @@ in
 
       cmd_duration = {
         min_time = 2000;
-        format = "⏱ [$duration]($style) ";
+        format = " [$duration]($style) ";
         style = "bold ${color.yellow}";
         show_milliseconds = false;
         disabled = false;
@@ -90,7 +90,7 @@ in
 
       container = {
         format = "[$symbol [$name]]($style) ";
-        symbol = "⬢";
+        symbol = "";
         style = "bold ${color.red} dimmed";
         disabled = false;
       };
@@ -99,7 +99,7 @@ in
         fish_style_pwd_dir_length = 0;
         format = "[$path]($style)[$read_only]($read_only_style) ";
         home_symbol = "~";
-        read_only = " ";
+        read_only = " ";
         read_only_style = "${color.red}";
         repo_root_format = "[$before_root_path]($style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) ";
         style = "bold ${color.blue}";
@@ -112,16 +112,16 @@ in
         substitutions = {
           # Here is how you can shorten some long paths by text replacement;
           # similar to mapped_locations in Oh My Posh:;
-          "Documents" = " ";
+          "Documents" = " ";
           "Downloads" = " ";
           "Music" = " ";
           "Pictures" = " ";
           # Keep in mind that the order matters. For example:;
-          # "Important Documents" = "  ";
+          # "Important Documents" = "  ";
           # will not be replaced, because "Documents" was already substituted before.;
           # So either put "Important Documents" before "Documents" or use the substituted version:;
-          # "Important  " = "  ";
-          "Important " = " ";
+          # "Important  " = "  ";
+          "Important " = " ";
         };
       };
       docker_context = {
@@ -155,7 +155,7 @@ in
         style = "bold ${color.teal}";
         only_detached = true;
         disabled = false;
-        tag_symbol = " 🏷  ";
+        tag_symbol = "   ";
         tag_disabled = true;
       };
       git_metrics = {
@@ -169,7 +169,7 @@ in
         am = "AM";
         am_or_rebase = "AM/REBASE";
         bisect = "BISECTING";
-        cherry_pick = "🍒 PICKING";
+        cherry_pick = "CHERRY-PICK";
         disabled = false;
         format = "([$state( $progress_current/$progress_total)]($style)) ";
         merge = "MERGING";
@@ -178,20 +178,20 @@ in
         style = "bold ${color.yellow}";
       };
       git_status = {
-        ahead = "🏎💨$count";
-        behind = "😰$count";
-        conflicted = "🏳";
-        deleted = "🗑";
+        ahead = "$count";
+        behind = "$count";
+        conflicted = "";
+        deleted = "";
         disabled = false;
-        diverged = "😵";
+        diverged = "";
         format = "([\\[$all_status$ahead_behind\\]]($style) )";
         ignore_submodules = false;
-        modified = "📝";
-        renamed = "👅";
+        modified = "";
+        renamed = "»";
         staged = "[++$count](${color.green})";
-        stashed = "📦";
+        stashed = "";
         style = "bold ${color.red}";
-        untracked = "🤷";
+        untracked = "";
         up_to_date = "✓";
       };
       hostname = {
@@ -204,7 +204,7 @@ in
       lua = {
         format = "[$symbol($version )]($style)";
         version_format = "v$raw";
-        symbol = "🌙 ";
+        symbol = " ";
         style = "bold ${color.blue}";
         lua_binary = "lua";
         disabled = false;
@@ -214,11 +214,11 @@ in
       };
       memory_usage = {
         disabled = false;
-        format = "$symbol[$ram( | $swap)]($style) ";
+        format = "$symbol[$ram]($style) ";
         style = "${color.subtext1}";
-        symbol = " ";
+        symbol = " ";
         # threshold = 75;
-        threshold = -1;
+        threshold = 0;
       };
       nix_shell = {
         format = "[$symbol$state( ($name))]($style) ";
@@ -238,7 +238,7 @@ in
         pyenv_prefix = "pyenv ";
         pyenv_version_name = true;
         style = "bold ${color.yellow}";
-        symbol = "🐍 ";
+        symbol = " ";
         version_format = "v$raw";
         disabled = false;
         detect_extensions = [ "py" ];
@@ -257,7 +257,7 @@ in
         format = "[$symbol($version )]($style)";
         version_format = "v$raw";
         style = "bold ${color.blue}";
-        symbol = "📐 ";
+        symbol = "R ";
         disabled = false;
         detect_extensions = [
           "R"
@@ -274,7 +274,7 @@ in
         bash_indicator = "bsh";
         cmd_indicator = "cmd";
         elvish_indicator = "esh";
-        fish_indicator = "";
+        fish_indicator = "fish";
         ion_indicator = "ion";
         nu_indicator = "nu";
         powershell_indicator = "_";
@@ -288,21 +288,21 @@ in
       status = {
         format = "[$symbol$status]($style) ";
         map_symbol = true;
-        not_executable_symbol = "🚫";
-        not_found_symbol = "🔍";
+        not_executable_symbol = "";
+        not_found_symbol = "";
         pipestatus = false;
         pipestatus_format = "[$pipestatus] => [$symbol$common_meaning$signal_name$maybe_int]($style)";
         pipestatus_separator = "|";
         recognize_signal_code = true;
-        signal_symbol = "⚡";
+        signal_symbol = "";
         style = "bold ${color.red}";
-        success_symbol = "🟢 SUCCESS";
-        symbol = "🔴 ";
+        success_symbol = "✓ SUCCESS";
+        symbol = " ";
         disabled = true;
       };
       sudo = {
         format = "[as $symbol]($style)";
-        symbol = "🧙 ";
+        symbol = " ";
         style = "bold ${color.yellow}";
         allow_windows = false;
         disabled = true;
