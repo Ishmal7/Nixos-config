@@ -18,6 +18,7 @@
     automatic = true;
     # Weekly GC bounds store growth; 30 days of generations keeps rollback practical.
     dates = "weekly";
-    options = "--delete-older-than-30d";
+    # The flag and its value must be separate whitespace-separated tokens; "--delete-older-than-30d" is rejected as an unknown flag.
+    options = "--delete-older-than 30d";
   };
 }

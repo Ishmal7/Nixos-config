@@ -11,14 +11,27 @@
             bash
             c
             cpp
+            diff
+            gitcommit
+            json
             lua
+            markdown
+            markdown_inline
             nix
             python
+            query
+            toml
+            vim
+            vimdoc
+            yaml
           ]
         );
       in
       with pkgs.vimPlugins;
       [
+        catppuccin-nvim
+        conform-nvim
+        nvim-lspconfig
         telescope-nvim
         # withPlugins pins the parser set; languages not listed above are not built.
         nvim-treesitter-with-plugins
@@ -29,6 +42,21 @@
     # Provides vi and vim shims that launch Neovim.
     viAlias = true;
     vimAlias = true;
+
+    extraPackages = with pkgs; [
+      nixd
+      lua-language-server
+      basedpyright
+      clang-tools
+      bash-language-server
+      shellcheck
+      nixfmt
+      stylua
+      ruff
+      shfmt
+      fd
+      ripgrep
+    ];
 
     initLua = ''
       -- Disable netrw so nvim-tree owns directory browsing (must come first)
