@@ -58,7 +58,7 @@ in
 
     # Declared next to its only consumer; the file path is fixed by this repo, the values by sops.
     sops.secrets.truenas_smb = {
-      sopsFile = ../../../secrets/Nas.yaml;
+      sopsFile = ../../../secrets/hosts/common/truenas.yaml;
       mode = "0600";
     };
 

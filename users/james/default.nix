@@ -22,7 +22,7 @@ in
     # User-owned secrets stay host-level for now (phase 6a); phase 6b moves them
     # into the user's Home Manager profile once the age key is on every machine.
     sops.secrets.github = {
-      sopsFile = ../../secrets/github.yaml;
+      sopsFile = ../../secrets/users/james/github.yaml;
       key = "github_key";
       owner = name;
       mode = "0400";
@@ -31,7 +31,7 @@ in
     # Bearer token for the Proxmox MCP server. OpenCode reads it at runtime via
     # the {file:...} substitution; the token itself never enters the Nix store.
     sops.secrets.proxmox_mcp_token = {
-      sopsFile = ../../secrets/proxmox.yaml;
+      sopsFile = ../../secrets/users/james/proxmox.yaml;
       owner = name;
       mode = "0400";
     };

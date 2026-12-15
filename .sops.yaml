@@ -2,10 +2,35 @@ keys:
   - &james age1exmgmy4qr6jzxh25mnztpgmuv0qyr6aqzqw0ehhv2xjknmh6e9gsk83zgp
   - &vivobook age12k64mx30j8qscjkux9dpwmwrzgfxyl3sd7p4cw5w52qqystulgtqnxvy4y
   - &nuc age1zs7q79ayaurxwqu7thdwgu4vqymk7ud0uhcx0x09krt9xnr2spxsztuj5y
+
 creation_rules:
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+  # Needed by every host: NAS credentials.
+  - path_regex: secrets/hosts/common/[^/]+\.(yaml|json|env|ini)$
     key_groups:
-    - age:
-      - *james
-      - *vivobook
-      - *nuc
+      - age:
+          - *james
+          - *vivobook
+          - *nuc
+
+  # Host-specific: only that host (plus the admin key) can decrypt.
+  - path_regex: secrets/hosts/nuc/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *james
+          - *nuc
+
+  - path_regex: secrets/hosts/vivobook/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *james
+          - *vivobook
+
+  # Per-user: only the user's key. Hosts cannot read these.
+  - path_regex: secrets/users/james/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *james
+          # Phase 6a: temporary. Phase 6b removes the host keys after
+          # ~/.config/sops/age/keys.txt is present on both machines.
+          - *vivobook
+          - *nuc

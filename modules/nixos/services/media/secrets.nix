@@ -1,14 +1,15 @@
 { config, ... }:
 
 let
-  mediaSecrets = ../../../../secrets/media.yaml;
+  mediaSecrets = ../../../../secrets/hosts/nuc/media.yaml;
+  nordSecrets = ../../../../secrets/hosts/nuc/nord.yaml;
 in
 {
   config = {
     sops.secrets = {
       # NordLynx WireGuard private key; vpn.nix reads it as privateKeyFile.
       nord_token = {
-        sopsFile = ../../../../secrets/nord.yaml;
+        sopsFile = nordSecrets;
         mode = "0400";
         owner = "root";
       };
