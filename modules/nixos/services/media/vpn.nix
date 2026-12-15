@@ -1,7 +1,16 @@
 { config, lib, ... }:
 
+let
+  cfg = config.mySystem.media;
+in
 {
-  config = lib.mkIf config.mySystem.media.enable {
+  config = lib.mkIf cfg.enable {
+    sops.secrets.nord_token = {
+      sopsFile = cfg.nordSecretsFile;
+      mode = "0400";
+      owner = "root";
+    };
+
     services.vpnConfinement = {
       enable = true;
       namespaces.downloads = {

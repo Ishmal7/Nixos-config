@@ -11,7 +11,28 @@ let
   ns = config.services.vpnConfinement.namespaces.downloads;
 in
 {
-  config = lib.mkIf config.mySystem.media.enable {
+  config = lib.mkIf cfg.enable {
+    sops.secrets.transmission_rpc_username = {
+      sopsFile = cfg.secretsFile;
+      mode = "0400";
+      owner = "root";
+    };
+
+    sops.secrets.transmission_rpc_password = {
+      sopsFile = cfg.secretsFile;
+      mode = "0400";
+      owner = "root";
+    };
+
+    sops.templates.transmission_rpc = {
+      content = ''
+        {"rpc-username":"${config.sops.placeholder.transmission_rpc_username}","rpc-password":"${config.sops.placeholder.transmission_rpc_password}"}
+      '';
+      mode = "0400";
+      # Rotating the RPC password restarts Transmission so it picks up the new credentials.
+      restartUnits = [ "transmission.service" ];
+    };
+
     services.transmission = {
       enable = true;
       package = pkgs.transmission_4;

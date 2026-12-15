@@ -5,7 +5,17 @@ let
   root = cfg.mediaRoot;
 in
 {
-  config = lib.mkIf config.mySystem.media.enable {
+  config = lib.mkIf cfg.enable {
+    sops.templates.shelfmark_env = {
+      content = ''
+        TRANSMISSION_USERNAME=${config.sops.placeholder.transmission_rpc_username}
+        TRANSMISSION_PASSWORD=${config.sops.placeholder.transmission_rpc_password}
+        PROWLARR_API_KEY=${config.sops.placeholder.prowlarr_api_key}
+      '';
+      mode = "0400";
+      restartUnits = [ "shelfmark.service" ];
+    };
+
     services.shelfmark = {
       enable = true;
       # Exposes 8084 on all interfaces; Shelfmark has no authentication of its own.

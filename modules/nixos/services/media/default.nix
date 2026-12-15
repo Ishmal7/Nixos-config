@@ -11,7 +11,6 @@ let
 in
 {
   imports = [
-    ./secrets.nix
     ./vpn.nix
     ./transmission.nix
     ./proxy.nix
