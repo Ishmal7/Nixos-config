@@ -8,6 +8,13 @@
     description = "Base URL for the Ollama OpenAI-compatible API used by OpenCode.";
   };
 
+  options.myOptions.opencode.proxmoxTokenFile = lib.mkOption {
+    type = lib.types.str;
+    # Matches sops-nix's default path for sops.secrets.proxmox_mcp_token.
+    default = "/run/secrets/proxmox_mcp_token";
+    description = "File holding the bearer token for the Proxmox MCP server.";
+  };
+
   config = {
     programs.opencode = {
       enable = true;
@@ -21,6 +28,30 @@
         plugins = [
           "superpowers@git+https://github.com/obra/superpowers.git"
         ];
+
+        # Remote MCP servers. Proxmox authenticates with a bearer token read from
+        # the sops secret at runtime, so no secret is stored in the repo.
+        mcp.servers = {
+          nixos = {
+            type = "remote";
+            url = "http://192.168.0.182:8000/mcp";
+          };
+
+          home-assistant = {
+            type = "remote";
+            # Public HTTPS endpoint; uses OAuth (the default for remote servers),
+            # so sign in once with /mcps after the rebuild.
+            url = "https://ha.kearnslab.com/api/mcp";
+          };
+
+          proxmox-mcp = {
+            type = "remote";
+            url = "http://192.168.0.182:8811/mcp";
+            # Header auth only; without this OpenCode attempts OAuth first.
+            oauth = false;
+            headers.Authorization = "Bearer {file:${config.myOptions.opencode.proxmoxTokenFile}}";
+          };
+        };
 
         # Built-in Ollama provider. OpenCode discovers /api/tags and /api/show
         # from this base URL.

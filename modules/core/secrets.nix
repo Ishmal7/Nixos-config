@@ -30,4 +30,12 @@
     sopsFile = ../../secrets/nord.yaml;
     mode = "0600";
   };
+
+  # Bearer token for the Proxmox MCP server. OpenCode reads it at runtime via
+  # the {file:...} substitution; the token itself never enters the Nix store.
+  sops.secrets.proxmox_mcp_token = {
+    sopsFile = ../../secrets/proxmox.yaml;
+    owner = "james";
+    mode = "0400";
+  };
 }

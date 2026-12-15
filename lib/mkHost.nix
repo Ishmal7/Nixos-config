@@ -1,43 +1,40 @@
 # lib/mkHost.nix
 {
   inputs,
-  lib,
-  root,
+  root
 }:
 
 name:
-{
-  system ? "x86_64-linux",
-  users,
-}:
+{ extraModules ? [ ] }:
 
 inputs.nixpkgs.lib.nixosSystem {
-  inherit system;
-  # Exposes flake inputs and the merged lib to every module; modules reference inputs.vpn-confinement through this.
-  specialArgs = { inherit inputs lib; };
-
+  # No specialArgs, and no `system`: hardware-configuration.nix already sets
+  # nixpkgs.hostPlatform. Everything modules need comes through options/config.
   modules = [
+    # Flake-provided modules are imported here, so no module needs `inputs`.
     inputs.sops-nix.nixosModules.sops
     inputs.home-manager.nixosModules.home-manager
+    inputs.vpn-confinement.nixosModules.default # options only; inert until services.vpnConfinement.enable
+
+    (root + "/modules/nixos")
+    (root + "/users")
+    (root + "/hosts/${name}")
+
     {
       networking.hostName = name;
 
       home-manager = {
-        # Evaluate Home Manager against the system nixpkgs, so both profiles share one package set and one binary cache.
         useGlobalPkgs = true;
-        # Install HM packages into the user profile instead of the system profile, so users can update without root.
         useUserPackages = true;
-        # First activation renames colliding dotfiles to *.backup instead of aborting the switch.
         backupFileExtension = "backup";
-        extraSpecialArgs = { inherit inputs; };
-        # Each listed user gets users/<u>/home.nix, so per-host differences must live there or in osConfig.
-        users = lib.genAttrs users (u: {
-          imports = [ (root + "/users/${u}/home.nix") ];
-        });
+        # Applied to every user's profile.
+        sharedModules = [
+          inputs.sops-nix.homeManagerModules.sops
+          inputs.noctalia.homeModules.default
+          (root + "/modules/home")
+        ];
       };
     }
-    (root + "/hosts/${name}/default.nix")
   ]
-  # Second loop imports the system-side user module (uid, groups); home.nix above is Home Manager only.
-  ++ map (u: root + "/users/${u}/default.nix") users;
+  ++ extraModules;
 }

@@ -39,43 +39,39 @@
     }@inputs:
     let
       # Extend the lib nixpkgs with custom helpers in ./lib/default
-      lib = nixpkgs.lib // (import ./lib { lib = nixpkgs.lib; });
+      inherit (nixpkgs) lib;
 
       # mkHost with inputs and libs already included
-      mkHost = import ./lib/mkHost.nix {
+      mylib = import ./lib {
         inherit inputs lib;
         root = ./.;
       };
 
-      # Hosts are discovered from directories under hosts/ that contain default.nix, so adding a machine needs no flake edit.
-      hosts = lib.filterAttrs (
-        name: type: type == "directory" && builtins.pathExists ./hosts/${name}/default.nix
-      ) (builtins.readDir ./hosts);
-
-      # defaults for every host; an optional hosts/<name>/meta.nix can override them
-      hostArgs =
-        name:
-        let
-          metaFile = ./hosts/${name}/meta.nix;
-        in
-        # Every host defaults to james; hosts/<name>/meta.nix can override users without touching this file.
-        { users = [ "james" ]; } // lib.optionalAttrs (builtins.pathExists metaFile) (import metaFile);
-
       systems = [ "x86_64-linux" ];
-      eachSystem = nixpkgs.lib.genAttrs systems;
-      treefmtEval = eachSystem (
-        system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
+        eachSystem = lib.genAttrs systems;
+        treefmtEval = eachSystem (
+          system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
       );
+
+      nixosConfigurations = myLib.mkHosts ./hosts;
     in
     {
+      inherit nixosConfigurations;
+
       formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
 
-      # Only formatting is checked. There is no per-host toplevel build, so a host can fail eval and still pass nix flake check.
-      checks = eachSystem (system: {
-        formatting = treefmtEval.${system}.config.build.check self;
-      });
-
-      # One nixosSystem per discovered host; hostArgs is evaluated per name so meta.nix stays host-local.
-      nixosConfigurations = lib.mapAttrs (name: _: mkHost name (hostArgs name)) hosts;
+      checks = eachSystem (
+        system:
+        {
+          formatting = treefmtEval.${system}.config.build.check self;
+        }
+        # Builds each host's toplevel. This is heavy (kernel, nvidia), so drop it
+        # if `nix flake check` should stay quick; the phase gates below do the same by hand.
+        // lib.mapAttrs' (name: cfg: lib.nameValuePair "host-${name}" cfg.config.system.build.toplevel) (
+          lib.filterAttrs (_: cfg: cfg.pkgs.stdenv.hostPlatform.system == system) nixosConfigurations
+        )
+      );
     };
 }
+
+
