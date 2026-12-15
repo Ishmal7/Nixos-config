@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
   home.username = "james";
@@ -13,13 +13,6 @@
     spotify
     # Installed here because programs.opencode is config-only (package = null).
     opencode-desktop
-  ];
-
-  imports = [
-    inputs.noctalia.homeModules.default
-    ../../home/programs/default.nix
-    ../../home/hypr-de/default.nix
-    ../../home/noctalia/default.nix
   ];
 
   programs.fzf.enable = true;

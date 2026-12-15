@@ -3,10 +3,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/core/default.nix
-    ../../modules/hardware/default.nix
-    ../../modules/services/default.nix
-    ../../modules/desktop/default.nix
   ];
 
   fileSystems."/mnt/DATA" = {
@@ -22,8 +18,8 @@
   system.stateVersion = "26.11";
 
   # Toggle settings
-  myOptions = {
-    desktop = "hyprland";
+  mySystem = {
+    desktop.environment = "hyprland";
     packages.apps = true;
     # Pulls in Steam, gamemode, and 32-bit graphics from services/steam.nix.
     gaming.enable = true;
