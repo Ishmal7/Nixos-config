@@ -4,7 +4,7 @@
   services.tailscale.enable = true;
 
   # Tailscale-specific firewall allowances. The firewall/nftables baseline
-  # is owned by modules/core/networking.nix.
+  # is owned by modules/nixos/core/networking.nix.
   networking.firewall = {
     # Always allow traffic from the Tailscale network.
     trustedInterfaces = [ config.services.tailscale.interfaceName ];

@@ -44,12 +44,15 @@ choose hardware and features; they never name users or import dotfiles.
 │       └── home.nix              # myUser.* profile
 └── secrets/
     ├── hosts/
-    │   ├── common/truenas.yaml   # all hosts + the admin user
-    │   └── nuc/media.yaml        # NUC + the admin user
-    │   └── nuc/nord.yaml         # NUC + the admin user
+    │   ├── common/
+    │   │   └── truenas.yaml      # all hosts + the admin user
+    │   └── nuc/
+    │       ├── media.yaml        # NUC + the admin user
+    │       └── nord.yaml         # NUC + the admin user
     └── users/
-        └── james/github.yaml     # user only
-        └── james/proxmox.yaml    # user only
+        └── james/
+            ├── github.yaml       # user only
+            └── proxmox.yaml      # user only
 ```
 
 ## How hosts are wired
