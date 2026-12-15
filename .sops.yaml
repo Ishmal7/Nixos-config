@@ -30,7 +30,3 @@ creation_rules:
     key_groups:
       - age:
           - *james
-          # Phase 6a: temporary. Phase 6b removes the host keys after
-          # ~/.config/sops/age/keys.txt is present on both machines.
-          - *vivobook
-          - *nuc

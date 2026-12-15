@@ -215,14 +215,13 @@ just to include them. Home Manager derives `home.username` and
 | `hosts/common/truenas.yaml` | all hosts + admin user | `services/nas.nix` |
 | `hosts/nuc/media.yaml` | NUC + admin user | `services/media/{transmission,arr}.nix` |
 | `hosts/nuc/nord.yaml` | NUC + admin user | `services/media/vpn.nix` |
-| `users/james/github.yaml` | admin user | `users/james/default.nix` |
-| `users/james/proxmox.yaml` | admin user | `users/james/default.nix` |
+| `users/james/github.yaml` | admin user | `users/james/home.nix` (HM sops) |
+| `users/james/proxmox.yaml` | admin user | `users/james/home.nix` (HM sops) |
 
-Host secrets decrypt with the host SSH key. The GitHub and Proxmox files are
-currently declared at host level with `owner = "james"`; the plan is to move
-them into Home Manager sops so only the user key can read them. Until that
-migration, the `users/james` rule also includes the host keys so a machine can
-still activate.
+Host secrets decrypt with the host SSH key. User secrets use Home Manager sops
+and decrypt with the user's age key at `~/.config/sops/age/keys.txt`; host keys
+cannot read them. Bootstrap that key once per machine before switching, or the
+Home Manager activation will fail.
 
 Editing a secret requires the matching age key:
 
