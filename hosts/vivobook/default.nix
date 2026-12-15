@@ -10,7 +10,6 @@
 
   # Toggle settings
   mySystem = {
-    users = [ "james" ];
     desktop.environment = "hyprland";
     packages.apps = true;
     nas.enable = true;

@@ -65,7 +65,8 @@ choose hardware and features; they never name users or import dotfiles.
   `specialArgs`, so modules never receive an `inputs` argument.
 - `networking.hostName` is the host directory name.
 - A host sets only `system.stateVersion`, hardware imports, disk mounts, and
-  `mySystem.*` toggles. It never names users; `mySystem.users` lists them.
+  `mySystem.*` toggles. It never names users: every `users/*/` directory is
+  discovered, and `mySystem.users` defaults to all of them.
 - Home Manager modules gate on `myUser.*`. `modules/home/host-bridge.nix` is the
   only HM file that reads the host through `osConfig`.
 
@@ -115,7 +116,6 @@ growing `default.nix`.
   system.stateVersion = "26.11";
 
   mySystem = {
-    users = [ "james" ];
     desktop.environment = "none";   # "hyprland" | "cosmic" | "none"
     packages.apps = true;
     nas.enable = true;
@@ -194,16 +194,18 @@ nixos-rebuild switch --flake .#newhost \
 
 ## Adding a user
 
-All `users/*/` directories are imported automatically by `users/default.nix`.
+All `users/*/` directories are imported automatically by `users/default.nix`,
+and every discovered user is active on every host by default.
 
 1. Copy `users/james` to `users/<name>`.
 2. In `users/<name>/default.nix`, set the uid, description, groups, and
    `home-manager.users.<name>.imports`. Keep the gate on `mySystem.users`.
 3. In `users/<name>/home.nix`, set `home.stateVersion`, packages, and
    `myUser.*` options.
-4. Add the name to `mySystem.users` on every host that should have the user.
 
-No flake edit is needed. Home Manager derives `home.username` and
+No flake or host edit is needed. A host that should exclude a discovered user
+can set `mySystem.users` explicitly, but it should not need to name accounts
+just to include them. Home Manager derives `home.username` and
 `home.homeDirectory` from `users.users.<name>`.
 
 ## Secrets
@@ -211,8 +213,8 @@ No flake edit is needed. Home Manager derives `home.username` and
 | File | Scoped to | Declared in |
 |---|---|---|
 | `hosts/common/truenas.yaml` | all hosts + admin user | `services/nas.nix` |
-| `hosts/nuc/media.yaml` | NUC + admin user | `services/media/secrets.nix` |
-| `hosts/nuc/nord.yaml` | NUC + admin user | `services/media/secrets.nix` |
+| `hosts/nuc/media.yaml` | NUC + admin user | `services/media/{transmission,arr}.nix` |
+| `hosts/nuc/nord.yaml` | NUC + admin user | `services/media/vpn.nix` |
 | `users/james/github.yaml` | admin user | `users/james/default.nix` |
 | `users/james/proxmox.yaml` | admin user | `users/james/default.nix` |
 
