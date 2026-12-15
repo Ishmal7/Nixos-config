@@ -6,7 +6,7 @@
 }:
 
 {
-  config = lib.mkIf (config.myOptions.desktop == "hyprland") {
+  config = lib.mkIf (config.myOptions.desktop.environment == "hyprland") {
     boot = {
       plymouth = {
         enable = true;

@@ -1,4 +1,8 @@
-{ inputs, lib, root }:
+{
+  inputs,
+  lib,
+  root,
+}:
 
 let
   mkHost = import ./mkHost.nix { inherit inputs root; };

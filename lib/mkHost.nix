@@ -1,11 +1,13 @@
 # lib/mkHost.nix
 {
   inputs,
-  root
+  root,
 }:
 
 name:
-{ extraModules ? [ ] }:
+{
+  extraModules ? [ ],
+}:
 
 inputs.nixpkgs.lib.nixosSystem {
   # No specialArgs, and no `system`: hardware-configuration.nix already sets

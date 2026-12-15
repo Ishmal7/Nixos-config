@@ -42,15 +42,15 @@
       inherit (nixpkgs) lib;
 
       # mkHost with inputs and libs already included
-      mylib = import ./lib {
+      myLib = import ./lib {
         inherit inputs lib;
         root = ./.;
       };
 
       systems = [ "x86_64-linux" ];
-        eachSystem = lib.genAttrs systems;
-        treefmtEval = eachSystem (
-          system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
+      eachSystem = lib.genAttrs systems;
+      treefmtEval = eachSystem (
+        system: treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} ./treefmt.nix
       );
 
       nixosConfigurations = myLib.mkHosts ./hosts;
@@ -73,5 +73,3 @@
       );
     };
 }
-
-

@@ -5,7 +5,7 @@
   ...
 }:
 {
-  config = lib.mkIf (config.myOptions.desktop == "hyprland") {
+  config = lib.mkIf (config.myOptions.desktop.environment == "hyprland") {
     environment.systemPackages = with pkgs; [
       sddm-chili-theme
       sddm-astronaut

@@ -5,7 +5,7 @@
   ...
 }:
 let
-  cfg = config.myOptions.desktop;
+  cfg = config.myOptions.desktop.environment;
 in
 {
   config = lib.mkIf (cfg == "cosmic") {

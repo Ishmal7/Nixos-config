@@ -14,7 +14,7 @@
     ./plymouth.nix
   ];
 
-  options.myOptions.desktop = lib.mkOption {
+  options.myOptions.desktop.environment = lib.mkOption {
     type = lib.types.enum [
       "hyprland"
       "cosmic"
