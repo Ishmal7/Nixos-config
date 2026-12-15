@@ -20,7 +20,10 @@ in
   };
 
   config.assertions = map (u: {
-    assertion = config.users.users ? ${u};
-    message = "mySystem.users lists \"${u}\", but users/${u}/default.nix does not define users.users.${u}.";
+    # NAS and other feature modules may create users.users.<u> just to add
+    # groups, so existence is not enough: require a real account definition.
+    assertion =
+      (config.users.users.${u}.isNormalUser or false) || (config.users.users.${u}.isSystemUser or false);
+    message = "mySystem.users lists \"${u}\", but no users/${u}/default.nix declares a normal or system account for it.";
   }) cfg.users;
 }
