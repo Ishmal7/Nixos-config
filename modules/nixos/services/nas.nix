@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   inherit (lib)
@@ -49,6 +49,9 @@ in
   };
 
   config = mkIf cfg.enable {
+
+    environment.systemPackages = [ pkgs.cifs-utils ];
+
     assertions = [
       {
         assertion = cfg.owner == null || config.users.users.${cfg.owner}.uid != null;

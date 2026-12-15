@@ -29,8 +29,6 @@ in
       pkgs.age
       pkgs.bat
       pkgs.btop
-      # Required by services/nas.nix; without it the CIFS mounts fail at activation, not at build.
-      pkgs.cifs-utils
       pkgs.curl
       pkgs.fastfetch
       pkgs.git
@@ -41,16 +39,13 @@ in
       pkgs.tmux
       pkgs.tree
       pkgs.unzip
-      pkgs.upower
       pkgs.wget
     ]
     ++ lib.optionals (cfg.apps) [
-      pkgs.alacritty
       pkgs.firefox
       pkgs.libreoffice
       pkgs.obsidian
       pkgs.quickshell
-      pkgs.starship
       pkgs.tela-icon-theme
       pkgs.thunar
       pkgs.vlc
