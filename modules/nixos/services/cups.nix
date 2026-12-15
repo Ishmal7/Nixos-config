@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+_:
 
 {
   # Starts cups and avahi, which advertises printers over mDNS on the LAN.

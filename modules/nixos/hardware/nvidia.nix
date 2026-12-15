@@ -36,7 +36,7 @@ in
       powerManagement.enable = false;
       nvidiaSettings = true;
       # Open modules need Turing or newer; the MX250 is Pascal, so hosts must leave this false.
-      open = cfg.open;
+      inherit (cfg) open;
       # Pins the branch explicitly: Pascal support ends at 580, so a kernel bump cannot silently drop the GPU.
       package = config.boot.kernelPackages.nvidiaPackages.${cfg.driver};
     };

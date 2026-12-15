@@ -13,8 +13,8 @@ in
         window.opacity = 0.8;
         colors = {
           primary = {
-            background = color.background;
-            foreground = color.foreground;
+            inherit (color) background;
+            inherit (color) foreground;
           };
           cursor = {
             text = color.background;
@@ -24,8 +24,8 @@ in
             text = color.background;
             background = color.foreground;
           };
-          normal = color.normal;
-          bright = color.bright;
+          inherit (color) normal;
+          inherit (color) bright;
 
           # Bold text keeps the normal color instead of switching to the bright palette.
           draw_bold_text_with_bright_colors = false;

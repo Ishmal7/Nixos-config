@@ -36,20 +36,20 @@ rec {
 
   normal = {
     black = surface1;
-    red = red;
-    green = green;
-    yellow = yellow;
-    blue = blue;
+    inherit red;
+    inherit green;
+    inherit yellow;
+    inherit blue;
     magenta = pink;
     cyan = teal;
     white = subtext1;
   };
   bright = {
     black = surface2;
-    red = red;
-    green = green;
-    yellow = yellow;
-    blue = blue;
+    inherit red;
+    inherit green;
+    inherit yellow;
+    inherit blue;
     magenta = pink;
     cyan = teal;
     white = subtext0;

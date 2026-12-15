@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+_:
 
 {
   # Feeds the Noctalia battery widget and the idle/suspend policy; without it the bar shows no battery.

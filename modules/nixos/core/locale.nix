@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+_:
 {
 
   # XKB also feeds Xwayland and the greeter, so the layout still matters on a Wayland-only host.

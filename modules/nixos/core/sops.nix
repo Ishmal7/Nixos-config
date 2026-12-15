@@ -1,4 +1,4 @@
-{ ... }:
+_:
 
 {
   # The host SSH key doubles as the age identity, so a machine holding it can

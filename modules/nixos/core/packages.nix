@@ -24,7 +24,7 @@ in
   };
 
   config.environment.systemPackages =
-    lib.optionals (cfg.utilities) [
+    lib.optionals cfg.utilities [
       # CLI for creating and decrypting sops files; the host age identity lives at /etc/ssh/ssh_host_ed25519_key.
       pkgs.age
       pkgs.bat
@@ -41,7 +41,7 @@ in
       pkgs.unzip
       pkgs.wget
     ]
-    ++ lib.optionals (cfg.apps) [
+    ++ lib.optionals cfg.apps [
       pkgs.firefox
       pkgs.libreoffice
       pkgs.obsidian

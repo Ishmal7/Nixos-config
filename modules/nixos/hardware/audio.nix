@@ -1,4 +1,4 @@
-{ config, ... }:
+_:
 
 {
   # Enable sound with pipewire.
