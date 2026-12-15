@@ -2,15 +2,12 @@
 
 {
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
-    # Hardlink duplicate store files; real space is only reclaimed by the garbage collection below.
-    auto-optimise-store = true;
+    experimental-features = [ "nix-command" "flakes" ];
+    trusted-users = [ "root" "@wheel"];
   };
-
+  
+  nix.optimise.automatic = true;
+  
   # Unfree access applies to every host. A predicate would keep proprietary packages off hosts that do not need them.
   nixpkgs.config.allowUnfree = true;
 
