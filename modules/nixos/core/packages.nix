@@ -17,7 +17,9 @@ in
     };
     apps = lib.mkOption {
       type = lib.types.bool;
-      default = true;
+      default = config.mySystem.desktop.environment != "none";
+      defaultText = lib.literalExpression ''config.mySystem.desktop.environment != "none"'';
+      description = "Install the GUI application set.";
     };
   };
 

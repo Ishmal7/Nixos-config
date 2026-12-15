@@ -11,7 +11,6 @@
   # Toggle settings
   mySystem = {
     desktop.environment = "hyprland";
-    packages.apps = true;
     nas.enable = true;
     # Pulls in Steam, gamemode, and 32-bit graphics from services/steam.nix.
     gaming.enable = true;

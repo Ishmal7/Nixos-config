@@ -12,7 +12,6 @@
     desktop.environment = "none";
     # The NUC is a server and has no dGPU.
     hardware.nvidia.enable = false;
-    packages.apps = true;
     nas.enable = true;
     media = {
       enable = true;

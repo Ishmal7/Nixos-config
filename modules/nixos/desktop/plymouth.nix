@@ -10,7 +10,7 @@
     boot = {
       plymouth = {
         enable = true;
-        theme = "solar";
+        theme = "darth_vader";
         themePackages = with pkgs; [
           # By default we would install all themes
           (adi1090x-plymouth-themes.override {
