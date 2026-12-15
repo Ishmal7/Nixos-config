@@ -25,14 +25,23 @@
     ]
   );
 
-  myUser.git = {
-    enable = true;
-    name = "Ishmal7";
-    email = "jkearns10012@gmail.com";
-  };
+  myUser = {
+    git = {
+      enable = true;
+      name = "Ishmal7";
+      email = "jkearns10012@gmail.com";
+    };
 
-  # This profile talks to the LAN Ollama server; the URL is user data, not a module default.
-  myUser.opencode.ollamaUrl = "http://192.168.0.156:11434/v1";
+    starship.enable = true;
+    fastfetch.enable = true;
+    neovim.enable = true;
+
+    opencode = {
+      enable = true;
+      # This profile talks to the LAN Ollama server; the URL is user data, not a module default.
+      ollamaUrl = "http://192.168.0.156:11434/v1";
+    };
+  };
 
   programs.fzf.enable = true;
   # Manages ~/.bashrc; starship's bash integration is injected into it automatically.

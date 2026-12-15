@@ -1,167 +1,171 @@
-{ pkgs, ... }: {
-  programs.fastfetch = {
-    enable = true;
+{ config, lib, ... }: {
+  options.myUser.fastfetch.enable = lib.mkEnableOption "fastfetch system summary";
 
-    settings = {
-      # Only for editor validation; fastfetch never fetches this URL at runtime.
-      "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
+  config = lib.mkIf config.myUser.fastfetch.enable {
+    programs.fastfetch = {
+      enable = true;
 
-      logo = {
-        type = "builtin";
-        height = 15;
-        width = 30;
-        padding = {
-          top = 5;
-          left = 3;
+      settings = {
+        # Only for editor validation; fastfetch never fetches this URL at runtime.
+        "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
+
+        logo = {
+          type = "builtin";
+          height = 15;
+          width = 30;
+          padding = {
+            top = 5;
+            left = 3;
+          };
         };
-      };
 
-      modules = [
-        "break"
-        {
-          type = "custom";
-          format = "┌──────────────────────Hardware──────────────────────┐";
-        }
-        {
-          type = "host";
-          key = "  PC";
-          keyColor = "green";
-        }
-        {
-          type = "cpu";
-          key = "│ ├  ";
-          keyColor = "green";
-          format = "{name}";
-        }
-        {
-          type = "gpu";
-          key = "│ ├ 󰍹 ";
-          keyColor = "green";
-          format = "{name}";
-        }
-        {
-          type = "memory";
-          key = "│ ├  ";
-          keyColor = "green";
-        }
-        {
-          type = "disk";
-          key = "└ └  ";
-          keyColor = "green";
-        }
-        {
-          type = "custom";
-          format = "└────────────────────────────────────────────────────┘";
-        }
-        "break"
-        {
-          type = "custom";
-          format = "┌──────────────────────Software──────────────────────┐";
-        }
-        {
-          type = "os";
-          key = "  OS";
-          keyColor = "yellow";
-        }
-        {
-          type = "kernel";
-          key = "│ ├  ";
-          keyColor = "yellow";
-        }
-        {
-          type = "bios";
-          key = "│ ├  ";
-          keyColor = "yellow";
-        }
-        {
-          type = "packages";
-          key = "│ ├ 󰏖 ";
-          keyColor = "yellow";
-          format = "{all}";
-        }
-        {
-          type = "shell";
-          key = "└ └  ";
-          keyColor = "yellow";
-        }
-        {
-          type = "custom";
-          format = "└────────────────────────────────────────────────────┘";
-        }
-        "break"
-        {
-          type = "custom";
-          format = "┌──────────────────────Desktop───────────────────────┐";
-        }
-        {
-          type = "de";
-          key = "  DE";
-          keyColor = "blue";
-        }
-        {
-          type = "lm";
-          key = "│ ├   ";
-          keyColor = "blue";
-        }
-        {
-          type = "wm";
-          key = "│ ├   ";
-          keyColor = "blue";
-        }
-        {
-          type = "wmtheme";
-          key = "│ ├ 󰔎  ";
-          keyColor = "blue";
-        }
-        {
-          type = "terminal";
-          key = "└ └   ";
-          keyColor = "blue";
-        }
-        {
-          type = "custom";
-          format = "└────────────────────────────────────────────────────┘";
-        }
-        "break"
-        {
-          type = "custom";
-          format = "┌─────────────────Uptime / Age / DT─────────────────┐";
-        }
-        {
-          # Runs a shell one-liner on every fastfetch launch; keep these local and cheap.
-          type = "command";
-          key = "  Age";
-          keyColor = "magenta";
-          text = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days";
-        }
-        {
-          type = "uptime";
-          key = "│ ├   ";
-          keyColor = "magenta";
-        }
-        {
-          type = "datetime";
-          key = "└ └   ";
-          keyColor = "magenta";
-        }
-        {
-          type = "custom";
-          format = "└────────────────────────────────────────────────────┘";
-        }
-        "break"
-        "break"
-        {
-          type = "colors";
-          paddingLeft = 2;
-          symbol = "circle";
-        }
-        "break"
-        {
-          type = "custom";
-          format = "Fail often so you can succeed sooner. - Tom Kelley";
-          outputColor = "green";
-        }
-      ];
+        modules = [
+          "break"
+          {
+            type = "custom";
+            format = "┌──────────────────────Hardware──────────────────────┐";
+          }
+          {
+            type = "host";
+            key = "  PC";
+            keyColor = "green";
+          }
+          {
+            type = "cpu";
+            key = "│ ├  ";
+            keyColor = "green";
+            format = "{name}";
+          }
+          {
+            type = "gpu";
+            key = "│ ├ 󰍹 ";
+            keyColor = "green";
+            format = "{name}";
+          }
+          {
+            type = "memory";
+            key = "│ ├  ";
+            keyColor = "green";
+          }
+          {
+            type = "disk";
+            key = "└ └  ";
+            keyColor = "green";
+          }
+          {
+            type = "custom";
+            format = "└────────────────────────────────────────────────────┘";
+          }
+          "break"
+          {
+            type = "custom";
+            format = "┌──────────────────────Software──────────────────────┐";
+          }
+          {
+            type = "os";
+            key = "  OS";
+            keyColor = "yellow";
+          }
+          {
+            type = "kernel";
+            key = "│ ├  ";
+            keyColor = "yellow";
+          }
+          {
+            type = "bios";
+            key = "│ ├  ";
+            keyColor = "yellow";
+          }
+          {
+            type = "packages";
+            key = "│ ├ 󰏖 ";
+            keyColor = "yellow";
+            format = "{all}";
+          }
+          {
+            type = "shell";
+            key = "└ └  ";
+            keyColor = "yellow";
+          }
+          {
+            type = "custom";
+            format = "└────────────────────────────────────────────────────┘";
+          }
+          "break"
+          {
+            type = "custom";
+            format = "┌──────────────────────Desktop───────────────────────┐";
+          }
+          {
+            type = "de";
+            key = "  DE";
+            keyColor = "blue";
+          }
+          {
+            type = "lm";
+            key = "│ ├   ";
+            keyColor = "blue";
+          }
+          {
+            type = "wm";
+            key = "│ ├   ";
+            keyColor = "blue";
+          }
+          {
+            type = "wmtheme";
+            key = "│ ├ 󰔎  ";
+            keyColor = "blue";
+          }
+          {
+            type = "terminal";
+            key = "└ └   ";
+            keyColor = "blue";
+          }
+          {
+            type = "custom";
+            format = "└────────────────────────────────────────────────────┘";
+          }
+          "break"
+          {
+            type = "custom";
+            format = "┌─────────────────Uptime / Age / DT─────────────────┐";
+          }
+          {
+            # Runs a shell one-liner on every fastfetch launch; keep these local and cheap.
+            type = "command";
+            key = "  Age";
+            keyColor = "magenta";
+            text = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days";
+          }
+          {
+            type = "uptime";
+            key = "│ ├   ";
+            keyColor = "magenta";
+          }
+          {
+            type = "datetime";
+            key = "└ └   ";
+            keyColor = "magenta";
+          }
+          {
+            type = "custom";
+            format = "└────────────────────────────────────────────────────┘";
+          }
+          "break"
+          "break"
+          {
+            type = "colors";
+            paddingLeft = 2;
+            symbol = "circle";
+          }
+          "break"
+          {
+            type = "custom";
+            format = "Fail often so you can succeed sooner. - Tom Kelley";
+            outputColor = "green";
+          }
+        ];
+      };
     };
   };
 }

@@ -1,80 +1,72 @@
 # NixOS configuration
 
 Flake-based NixOS + Home Manager configuration for a small set of machines.
-Hosts are assembled from shared modules under `modules/`, per-user config under
-`users/`, and per-machine hardware/options under `hosts/`.
+System modules live in `modules/nixos` and expose `mySystem.*` options. Home
+Manager modules live in `modules/home` and expose `myUser.*` options. Hosts only
+choose hardware and features; they never name users or import dotfiles.
 
 ## Layout
 
 ```text
 .
-├── flake.nix
+├── flake.nix                     # inputs and output wiring only
 ├── flake.lock
-├── .sops.yaml
-├── home
-│   ├── hypr-de
-│   │   ├── default.nix
-│   │   └── hyprland.lua
-│   ├── noctalia
-│   │   └── default.nix
-│   └── programs
-│       ├── alacritty.nix
-│       ├── color.nix
-│       ├── default.nix
-│       ├── fastfetch.nix
-│       ├── git.nix
-│       ├── neovim.nix
-│       ├── opencode.nix
-│       └── ssh.nix
-├── hosts
-│   ├── nuc
-│   │   ├── default.nix
-│   │   └── hardware-configuration.nix
-│   └── vivobook
-│       ├── default.nix
-│       └── hardware-configuration.nix
-├── lib
-│   ├── default.nix
-│   └── mkHost.nix
-├── modules
-│   ├── core
-│   ├── desktop
-│   ├── hardware
-│   └── services
-├── secrets
-│   ├── github.yaml
-│   ├── media.yaml
-│   ├── Nas.yaml
-│   └── nord.yaml
+├── .sops.yaml                    # per-scope age recipients
 ├── treefmt.nix
-└── users
-    └── james
-        ├── default.nix
-        └── home.nix
+├── lib/
+│   ├── default.nix               # mkHost / mkHosts (host discovery)
+│   └── mkHost.nix                # sops + HM + vpn-confinement + noctalia wiring
+├── hosts/
+│   ├── nuc/
+│   │   ├── default.nix           # mySystem.* toggles
+│   │   └── hardware-configuration.nix
+│   └── vivobook/
+│       ├── default.nix
+│       ├── hardware-configuration.nix
+│       └── disks.nix             # extra filesystems (/mnt/DATA)
+├── modules/
+│   ├── nixos/                    # mySystem.*
+│   │   ├── default.nix
+│   │   ├── core/                 # boot, locale, networking, nix, fonts, sops, users, packages
+│   │   ├── desktop/              # default, hyprland, cosmic, sddm, plymouth
+│   │   ├── hardware/             # audio, nvidia, displaylink
+│   │   └── services/             # ssh, tailscale, cups, upower, steam, nas, media/
+│   └── home/                     # myUser.*
+│       ├── default.nix
+│       ├── host-bridge.nix       # the only HM file that reads osConfig
+│       ├── shell/                # starship, fastfetch, ssh
+│       ├── dev/                  # git, neovim, opencode
+│       └── desktop/              # alacritty, hyprland/, noctalia/, color.nix
+├── users/
+│   ├── default.nix               # imports every users/*/
+│   └── james/
+│       ├── default.nix           # system account + home-manager.users.james
+│       └── home.nix              # myUser.* profile
+└── secrets/
+    ├── hosts/
+    │   ├── common/truenas.yaml   # all hosts + the admin user
+    │   └── nuc/media.yaml        # NUC + the admin user
+    │   └── nuc/nord.yaml         # NUC + the admin user
+    └── users/
+        └── james/github.yaml     # user only
+        └── james/proxmox.yaml    # user only
 ```
 
 ## How hosts are wired
 
 - Every directory under `hosts/` that contains a `default.nix` becomes a
-  `nixosConfigurations.<name>` output. Adding a machine does **not** require
+  `nixosConfigurations.<name>` output. Adding a machine does not require
   editing `flake.nix`.
-- `networking.hostName` is set from the directory name by `lib/mkHost.nix`, so
-  the directory name and the flake attribute are always the same.
-- `hosts/<name>/default.nix` imports the hardware config and the shared module
-  trees, then sets `system.stateVersion` and the `myOptions` toggles.
-- An optional `hosts/<name>/meta.nix` can override the defaults passed to
-  `mkHost`:
+- `lib/mkHost.nix` imports `modules/nixos`, `users`, and the host, and wires
+  `sops-nix`, `home-manager`, `vpn-confinement`, and Noctalia. There are no
+  `specialArgs`, so modules never receive an `inputs` argument.
+- `networking.hostName` is the host directory name.
+- A host sets only `system.stateVersion`, hardware imports, disk mounts, and
+  `mySystem.*` toggles. It never names users; `mySystem.users` lists them.
+- Home Manager modules gate on `myUser.*`. `modules/home/host-bridge.nix` is the
+  only HM file that reads the host through `osConfig`.
 
-  ```nix
-  {
-    users = [ "james" "alice" ];
-    # system = "aarch64-linux";
-  }
-  ```
-
-  Without it, the host gets `users = [ "james" ]`.
-
-## Adding a new host
+## Adding a host
 
 ### 1. Create the host directory
 
@@ -83,7 +75,6 @@ mkdir -p hosts/newhost
 ```
 
 The directory name becomes the hostname and the flake attribute (`.#newhost`).
-Use a DNS-safe name.
 
 ### 2. Generate the hardware configuration
 
@@ -92,7 +83,7 @@ On the target machine, from the repo root:
 ```sh
 sudo nixos-generate-config --dir hosts/newhost
 sudo chown -R "$USER":users hosts/newhost
-rm hosts/newhost/configuration.nix   # template; the host file is default.nix
+rm hosts/newhost/configuration.nix
 ```
 
 From an installer ISO with the target mounted at `/mnt`:
@@ -103,11 +94,10 @@ sudo cp /mnt/etc/nixos/hardware-configuration.nix hosts/newhost/
 ```
 
 Do not hand-edit `hardware-configuration.nix`; regenerate it when the hardware
-changes.
+changes. Put extra mounts in `hosts/newhost/disks.nix` and import it instead of
+growing `default.nix`.
 
 ### 3. Write `hosts/newhost/default.nix`
-
-Start from this template and drop the imports the machine does not need:
 
 ```nix
 { ... }:
@@ -115,20 +105,17 @@ Start from this template and drop the imports the machine does not need:
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/core/default.nix
-    ../../modules/hardware/default.nix
-    ../../modules/services/default.nix
-    ../../modules/desktop/default.nix
+    # ./disks.nix
   ];
 
   # Set this to the NixOS release you installed, then leave it alone.
   system.stateVersion = "26.11";
 
-  myOptions = {
-    desktop = "none";              # "hyprland" | "cosmic" | "none"
+  mySystem = {
+    users = [ "james" ];
+    desktop.environment = "none";   # "hyprland" | "cosmic" | "none"
     packages.apps = true;
-    gaming.enable = false;
-    media.enable = false;          # only one host should own the media stack
+    nas.enable = true;
     hardware.nvidia.enable = false;
     hardware.displaylink.enable = false;
   };
@@ -137,17 +124,18 @@ Start from this template and drop the imports the machine does not need:
 
 Notes:
 
-- `modules/core` already enables systemd-boot with UEFI variables. For a BIOS
+- `modules/nixos/core` enables systemd-boot with UEFI variables. For a BIOS
   machine, override `boot.loader` in the host file.
-- `modules/core` also defines the TrueNAS CIFS mounts and expects user `james`
-  plus the `truenas_smb` secret. If this host should not mount the NAS, do not
-  import `modules/core/default.nix` wholesale; import only the pieces you need.
-- Only one host should set `media.enable = true`; the stack binds fixed ports
-  and paths.
+- `mySystem.nas.enable` mounts the TrueNAS CIFS shares and expects the
+  `truenas_smb` secret. It grants the `truenas-*` groups to every user in
+  `mySystem.users`.
+- Only one host should enable `mySystem.media`. That host must also set
+  `mySystem.media.secretsFile` and `mySystem.media.nordSecretsFile`; see the NUC
+  host for the shape.
 
 ### 4. Give the host access to secrets
 
-Secrets are decrypted with the host's SSH host key
+Host-scoped secrets are decrypted with the host SSH key
 (`/etc/ssh/ssh_host_ed25519_key`). The key must exist before sops can unlock
 anything.
 
@@ -157,8 +145,7 @@ On the new host, once its host key exists:
 nix shell nixpkgs#ssh-to-age -c ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-If you are installing from scratch and the key does not exist yet, create it
-before the first boot:
+For a fresh install, create the key before the first boot:
 
 ```sh
 sudo mkdir -p /mnt/etc/ssh
@@ -166,33 +153,25 @@ sudo ssh-keygen -t ed25519 -f /mnt/etc/ssh/ssh_host_ed25519_key -N ""
 nix shell nixpkgs#ssh-to-age -c ssh-to-age < /mnt/etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-Add the printed `age1...` key to `.sops.yaml`:
+Add the printed `age1...` key to `.sops.yaml` under the scopes the host needs:
 
 ```yaml
 keys:
   - &newhost age1...
 creation_rules:
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+  - path_regex: secrets/hosts/common/[^/]+\.yaml$
     key_groups:
-    - age:
-      - *james
-      - *vivobook
-      - *nuc
-      - *newhost
+      - age: [*james, *vivobook, *nuc, *newhost]
 ```
 
-Then rewrap every secret so the new key can decrypt it. Run this on a machine
-that already has access (for example, `vivobook` with
-`SOPS_AGE_KEY_FILE=/home/james/.config/sops/age/keys.txt`):
+Then rewrap the affected files on a machine that already has access:
 
 ```sh
-sops updatekeys secrets/*.yaml
+export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
+sops updatekeys secrets/hosts/common/truenas.yaml
 ```
 
 Commit `.sops.yaml` and the updated secret files together.
-
-If the host boots before its key is in `.sops.yaml`, boot it once without the
-secret-dependent services, add the key, then deploy the full config.
 
 ### 5. Build and switch
 
@@ -212,28 +191,51 @@ nixos-rebuild switch --flake .#newhost \
 
 ## Adding a user
 
-Users are declared in two places:
+All `users/*/` directories are imported automatically by `users/default.nix`.
 
-- `users/<name>/default.nix` — system account (uid, groups)
-- `users/<name>/home.nix` — Home Manager profile
+1. Copy `users/james` to `users/<name>`.
+2. In `users/<name>/default.nix`, set the uid, description, groups, and
+   `home-manager.users.<name>.imports`. Keep the gate on `mySystem.users`.
+3. In `users/<name>/home.nix`, set `home.stateVersion`, packages, and
+   `myUser.*` options.
+4. Add the name to `mySystem.users` on every host that should have the user.
 
-Then list the user on the host, either in `hosts/<host>/meta.nix`:
+No flake edit is needed. Home Manager derives `home.username` and
+`home.homeDirectory` from `users.users.<name>`.
 
-```nix
-{ users = [ "james" "alice" ]; }
+## Secrets
+
+| File | Scoped to | Declared in |
+|---|---|---|
+| `hosts/common/truenas.yaml` | all hosts + admin user | `services/nas.nix` |
+| `hosts/nuc/media.yaml` | NUC + admin user | `services/media/secrets.nix` |
+| `hosts/nuc/nord.yaml` | NUC + admin user | `services/media/secrets.nix` |
+| `users/james/github.yaml` | admin user | `users/james/default.nix` |
+| `users/james/proxmox.yaml` | admin user | `users/james/default.nix` |
+
+Host secrets decrypt with the host SSH key. The GitHub and Proxmox files are
+currently declared at host level with `owner = "james"`; the plan is to move
+them into Home Manager sops so only the user key can read them. Until that
+migration, the `users/james` rule also includes the host keys so a machine can
+still activate.
+
+Editing a secret requires the matching age key:
+
+```sh
+export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
+sops secrets/hosts/nuc/media.yaml
 ```
 
-or by changing the default in `flake.nix` (`hostArgs`). The user's `home.nix`
-must set `home.username`, `home.homeDirectory`, and `home.stateVersion`.
+Never decrypt a secret to a pipe or command line.
 
 ## Checking changes
 
 ```sh
-nix fmt                    # format everything
-nix flake check            # formatting only; does not evaluate hosts
-nix eval --raw .#nixosConfigurations.newhost.config.system.build.toplevel.drvPath
+nix fmt
+nix eval --raw .#nixosConfigurations.nuc.config.system.build.toplevel.drvPath
+nix eval --raw .#nixosConfigurations.vivobook.config.system.build.toplevel.drvPath
 ```
 
-`nix flake check` only runs the treefmt check, so a host can fail to evaluate
-and still pass. The `nix eval` above is the quick smoke test; use
-`nixos-rebuild build` for a full build.
+`nix flake check` now includes the host toplevels as well as the formatting
+check, so it is heavy (kernel, NVIDIA). The two `nix eval` commands above are
+the quick smoke test before a full `nixos-rebuild build`.

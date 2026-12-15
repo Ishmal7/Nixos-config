@@ -1,6 +1,8 @@
 { config, lib, ... }:
 
 {
+  options.myUser.opencode.enable = lib.mkEnableOption "OpenCode configuration";
+
   options.myUser.opencode.ollamaUrl = lib.mkOption {
     type = lib.types.str;
     # Points at the LAN Ollama box, not localhost; hosts without that box cannot use the provider.
@@ -15,7 +17,7 @@
     description = "File holding the bearer token for the Proxmox MCP server.";
   };
 
-  config = {
+  config = lib.mkIf config.myUser.opencode.enable {
     programs.opencode = {
       enable = true;
 
