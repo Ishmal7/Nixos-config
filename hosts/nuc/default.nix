@@ -15,7 +15,11 @@
     hardware.nvidia.enable = false;
     packages.apps = true;
     nas.enable = true;
-    media.enable = true;
+    media = {
+      enable = true;
+      secretsFile = ../../secrets/hosts/nuc/media.yaml;
+      nordSecretsFile = ../../secrets/hosts/nuc/nord.yaml;
+    };
     hardware.displaylink.enable = true;
   };
 }

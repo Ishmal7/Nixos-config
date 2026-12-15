@@ -1,7 +1,7 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
-  config = {
+  config = lib.mkIf config.mySystem.media.enable {
     # Prowlarr gets its API key from sops; Sonarr and Radarr have no auth here and rely on LAN-only exposure.
     services.prowlarr = {
       enable = true;

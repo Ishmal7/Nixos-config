@@ -1,33 +1,32 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
-  mediaSecrets = ../../../../secrets/hosts/nuc/media.yaml;
-  nordSecrets = ../../../../secrets/hosts/nuc/nord.yaml;
+  cfg = config.mySystem.media;
 in
 {
-  config = {
+  config = lib.mkIf cfg.enable {
     sops.secrets = {
       # NordLynx WireGuard private key; vpn.nix reads it as privateKeyFile.
       nord_token = {
-        sopsFile = nordSecrets;
+        sopsFile = cfg.nordSecretsFile;
         mode = "0400";
         owner = "root";
       };
 
       transmission_rpc_username = {
-        sopsFile = mediaSecrets;
+        sopsFile = cfg.secretsFile;
         mode = "0400";
         owner = "root";
       };
 
       transmission_rpc_password = {
-        sopsFile = mediaSecrets;
+        sopsFile = cfg.secretsFile;
         mode = "0400";
         owner = "root";
       };
 
       prowlarr_api_key = {
-        sopsFile = mediaSecrets;
+        sopsFile = cfg.secretsFile;
         mode = "0400";
         owner = "root";
       };

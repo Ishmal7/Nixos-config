@@ -5,7 +5,7 @@ let
   root = cfg.mediaRoot;
 in
 {
-  config = {
+  config = lib.mkIf config.mySystem.media.enable {
     services.shelfmark = {
       enable = true;
       # Exposes 8084 on all interfaces; Shelfmark has no authentication of its own.

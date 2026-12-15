@@ -1,7 +1,7 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
-  config = {
+  config = lib.mkIf config.mySystem.media.enable {
     services.vpnConfinement = {
       enable = true;
       namespaces.downloads = {

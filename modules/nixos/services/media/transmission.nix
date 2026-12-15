@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -10,7 +11,7 @@ let
   ns = config.services.vpnConfinement.namespaces.downloads;
 in
 {
-  config = {
+  config = lib.mkIf config.mySystem.media.enable {
     services.transmission = {
       enable = true;
       package = pkgs.transmission_4;
