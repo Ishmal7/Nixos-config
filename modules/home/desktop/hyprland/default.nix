@@ -1,12 +1,9 @@
-{
-  lib,
-  config,
-  osConfig,
-  ...
-}:
-{
-  config = lib.mkIf (osConfig.mySystem.desktop.environment == "hyprland") {
+{ config, lib, ... }:
 
+{
+  options.myUser.desktop.hyprland.enable = lib.mkEnableOption "Hyprland user configuration";
+
+  config = lib.mkIf config.myUser.desktop.hyprland.enable {
     wayland.windowManager.hyprland = {
       enable = true;
       # Use the system Hyprland package; installing the HM one too creates a duplicate session entry.

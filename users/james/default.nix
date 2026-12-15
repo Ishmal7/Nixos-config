@@ -17,6 +17,8 @@ in
       ];
     };
 
+    home-manager.users.${name}.imports = [ ./home.nix ];
+
     # User-owned secrets stay host-level for now (phase 6a); phase 6b moves them
     # into the user's Home Manager profile once the age key is on every machine.
     sops.secrets.github = {

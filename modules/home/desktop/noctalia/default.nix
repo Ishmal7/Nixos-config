@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  osConfig,
   ...
 }:
 #  ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██╗     ██╗ █████╗
@@ -13,7 +12,9 @@
 #            noctalia v5 · glass rice · wallpaper-driven colors
 #            https://docs.noctalia.dev/v5
 {
-  config = lib.mkIf (osConfig.mySystem.desktop.environment == "hyprland") {
+  options.myUser.desktop.noctalia.enable = lib.mkEnableOption "Noctalia shell configuration";
+
+  config = lib.mkIf config.myUser.desktop.noctalia.enable {
 
     programs.noctalia = {
       enable = true;
