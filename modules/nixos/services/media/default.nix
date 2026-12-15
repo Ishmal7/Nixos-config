@@ -26,6 +26,14 @@ in
   # those submodules, or they will be silently ignored.
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
+      {
+        assertions = [
+          {
+            assertion = config.mySystem.nas.enable;
+            message = "mySystem.media requires mySystem.nas.enable.";
+          }
+        ];
+      }
       (import ./secrets.nix args).config
       (import ./vpn.nix args).config
       (import ./transmission.nix args).config

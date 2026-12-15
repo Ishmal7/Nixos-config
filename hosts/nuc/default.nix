@@ -9,12 +9,13 @@
 
   # Toggle settings
   mySystem = {
+    users = [ "james" ];
     desktop.environment = "none";
-    # The server still installs the full desktop app set because the default is on; set false to slim it.
-    packages.apps = true;
-    media.enable = true;
-    # Explicit: the NUC has no dGPU, so no NVIDIA modules or PRIME wiring.
+    # The NUC is a server and has no dGPU.
     hardware.nvidia.enable = false;
+    packages.apps = true;
+    nas.enable = true;
+    media.enable = true;
     hardware.displaylink.enable = true;
   };
 }

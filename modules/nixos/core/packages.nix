@@ -27,7 +27,7 @@ in
       pkgs.age
       pkgs.bat
       pkgs.btop
-      # Required by mount.nix; without it the CIFS mounts fail at activation, not at build.
+      # Required by services/nas.nix; without it the CIFS mounts fail at activation, not at build.
       pkgs.cifs-utils
       pkgs.curl
       pkgs.fastfetch

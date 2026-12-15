@@ -6,9 +6,9 @@ in
 {
   config = {
     sops.secrets = {
-      # Unused: vpn.nix reads nord_token from core/secrets.nix instead.
-      nordvpn_wg_private_key = {
-        sopsFile = mediaSecrets;
+      # NordLynx WireGuard private key; vpn.nix reads it as privateKeyFile.
+      nord_token = {
+        sopsFile = ../../../../secrets/nord.yaml;
         mode = "0400";
         owner = "root";
       };

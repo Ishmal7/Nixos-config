@@ -8,7 +8,7 @@
     ./fonts.nix
     ./packages.nix
     ./nix.nix
-    ./secrets.nix
+    ./sops.nix
     ./users.nix
   ];
 }
