@@ -27,6 +27,9 @@ let
         embeddedTheme = "pixel_sakura";
         themeConfig = {
           Background = "Backgrounds/${backgroundName}";
+          # Match the jake_the_dog default layout: login form on the right.
+          FormPosition = "right";
+          VirtualKeyboardPosition = "right";
         }
         // lib.optionalAttrs hasPlaceholder {
           BackgroundPlaceholder = "Backgrounds/custom-background.png";

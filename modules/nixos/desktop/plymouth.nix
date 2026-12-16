@@ -20,6 +20,12 @@
         ];
       };
 
+      # Load the Intel GPU driver before Plymouth starts so the boot splash
+      # renders on i915 from the first frame. Otherwise Plymouth starts on
+      # simpledrm and the later simpledrm -> i915 modeset briefly flashes the
+      # firmware (ASUS) logo back through the splash.
+      initrd.kernelModules = [ "i915" ];
+
       # Enable "Silent boot"
       # Hides kernel messages behind the splash; pairs with quiet/splash and the zero bootloader timeout.
       consoleLogLevel = 3;
