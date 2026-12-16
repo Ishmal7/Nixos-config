@@ -36,6 +36,7 @@ let
           installPhase =
             old.installPhase
             + ''
+              chmod u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds
               install -Dm644 ${backgroundSource} \
                 $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/${backgroundName}
             ''
