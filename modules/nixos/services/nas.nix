@@ -36,7 +36,7 @@ in
 
     server = mkOption {
       type = types.str;
-      default = "192.168.0.158";
+      default = config.mySystem.lan.nas;
       description = "TrueNAS address.";
     };
 

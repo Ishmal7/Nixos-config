@@ -60,7 +60,6 @@
     opencode = {
       enable = true;
       # This profile talks to the LAN Ollama server; the URL is user data, not a module default.
-      ollamaUrl = "http://192.168.0.156:11434/v1";
       proxmoxTokenFile = config.sops.secrets.proxmox_mcp_token.path;
     };
   };
