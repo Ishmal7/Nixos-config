@@ -23,4 +23,5 @@ _:
       enable = true;
       extraArgs = "--keep-since 30d  --keep 5";
     };
+  };
 }
