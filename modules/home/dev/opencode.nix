@@ -6,7 +6,7 @@
   options.myUser.opencode.ollamaUrl = lib.mkOption {
     type = lib.types.str;
     # Points at the LAN Ollama box, not localhost; hosts without that box cannot use the provider.
-    default = "http://192.168.0.156:11434/v1";
+    # default = handled in userspace for user specific server;
     description = "Base URL for the Ollama OpenAI-compatible API used by OpenCode.";
   };
 
