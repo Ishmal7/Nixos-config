@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 #  ███╗   ██╗ ██████╗  ██████╗████████╗ █████╗ ██╗     ██╗ █████╗
@@ -15,6 +16,12 @@
   options.myUser.desktop.noctalia.enable = lib.mkEnableOption "Noctalia shell configuration";
 
   config = lib.mkIf config.myUser.desktop.noctalia.enable {
+
+    home.packages = with pkgs; [
+      mpvpaper
+      mpv
+      socat
+    ];
 
     programs.noctalia = {
       enable = true;
@@ -80,6 +87,16 @@
             copy_to_clipboard = true;
             freeze_screen = true;
             directory = "~/Pictures/Screenshots";
+          };
+          
+          plugins = {
+            enabled = [ "noctalia/mpvpaper" ];
+          };
+
+          plugin_settings."noctalia/mpvpaper" = {
+            mute = true;
+            hardware_decode = true;
+            auto_pause = "full";
           };
         };
 
@@ -184,7 +201,7 @@
         lockscreen = {
           enabled = true;
           blurred_desktop = true;
-          blur_intensity = 0.8;
+          blur_intensity = 0.5;
           tint_intensity = 0.4;
         };
 

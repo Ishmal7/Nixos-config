@@ -34,8 +34,8 @@ let
           # pixel_sakura's default colors are dark-on-dark against a dark video,
           # so use a light palette (borrowed from jake_the_dog) with a translucent
           # form panel and dark text inside the light input fields.
-          HaveFormBackground = "true";
-          PartialBlur = "true";
+          HaveFormBackground = "false";
+          PartialBlur = "false";
           FormBackgroundColor = "#1b1b2f";
           HeaderTextColor = "#e8e8ff";
           DateTextColor = "#e8e8ff";
