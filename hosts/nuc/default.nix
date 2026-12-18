@@ -7,6 +7,9 @@
 
   system.stateVersion = "26.11";
 
+  # Keep the server on wired Ethernet only.
+  networking.networkmanager.unmanaged = [ "type:wifi" ];
+
   # Toggle settings
   mySystem = {
     desktop.environment = "none";
