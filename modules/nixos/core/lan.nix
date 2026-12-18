@@ -1,4 +1,4 @@
-{ lib, ...}:
+{ lib, ... }:
 {
   options.mySystem.lan = {
     nas = lib.mkOption {

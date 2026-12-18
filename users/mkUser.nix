@@ -1,9 +1,16 @@
 #users/mkUser.nix
-{ name, uid, home, description ? name, extraGroups? [], authorizedKeys ? [] }:
-{ config, lib, ...}:
+{
+  name,
+  uid,
+  home,
+  description ? name,
+  extraGroups ? [ ],
+  authorizedKeys ? [ ],
+}:
+{ config, lib, ... }:
 let
   #sets a per host hostmanager for users
-  hostFile = ../hosts + "/${config.networking.hostname}/users/$name.nix"
+  hostFile = ../hosts + "/${config.networking.hostName}/users/${name}.nix";
 in
 {
   config = lib.mkIf (lib.elem name config.mySystem.users) {
@@ -13,7 +20,9 @@ in
       openssh.authorizedKeys.keys = authorizedKeys;
     };
 
-    home-manager.users.${name}.imports = 
-      [ home ] ++ lib.optional (builtins.pathExists hostFile) hostFile;
+    home-manager.users.${name}.imports = [
+      home
+    ]
+    ++ lib.optional (builtins.pathExists hostFile) hostFile;
   };
 }

@@ -11,6 +11,6 @@ in
     hyprland.enable = lib.mkDefault (environment == "hyprland");
     noctalia.enable = lib.mkDefault (environment == "hyprland");
   };
-  
-  myUser.opencode.ollamaUrl = lib.mkDefault "http://{osConfig.mySystem.lan.ollama}:11434/v1";
+
+  myUser.opencode.ollamaUrl = lib.mkDefault "http://${osConfig.mySystem.lan.ollama}:11434/v1";
 }

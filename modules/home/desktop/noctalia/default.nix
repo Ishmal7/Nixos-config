@@ -88,7 +88,7 @@
             freeze_screen = true;
             directory = "~/Pictures/Screenshots";
           };
-          
+
           plugins = {
             enabled = [ "noctalia/mpvpaper" ];
           };
