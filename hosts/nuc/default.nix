@@ -18,6 +18,6 @@
       secretsFile = ../../secrets/hosts/nuc/media.yaml;
       nordSecretsFile = ../../secrets/hosts/nuc/nord.yaml;
     };
-    hardware.displaylink.enable = true;
+    hardware.displaylink.enable = false;
   };
 }
