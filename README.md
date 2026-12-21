@@ -30,7 +30,8 @@ choose hardware and features; they never name users or import dotfiles.
 │   │   ├── core/                 # boot, locale, networking, nix, fonts, sops, users, packages
 │   │   ├── desktop/              # default, hyprland, cosmic, sddm, plymouth
 │   │   ├── hardware/             # audio, nvidia, displaylink
-│   │   └── services/             # ssh, tailscale, cups, upower, steam, nas, media/
+│   │   └── services/             # ssh, tailscale, cups, upower, steam, nas, apps/
+│   │       └── apps/             # per-app modules; media/ is one complete app
 │   └── home/                     # myUser.*
 │       ├── default.nix
 │       ├── host-bridge.nix       # the only HM file that reads osConfig
@@ -213,8 +214,8 @@ just to include them. Home Manager derives `home.username` and
 | File | Scoped to | Declared in |
 |---|---|---|
 | `hosts/common/truenas.yaml` | all hosts + admin user | `services/nas.nix` |
-| `hosts/nuc/media.yaml` | NUC + admin user | `services/media/{transmission,arr}.nix` |
-| `hosts/nuc/nord.yaml` | NUC + admin user | `services/media/vpn.nix` |
+| `hosts/nuc/media.yaml` | NUC + admin user | `services/apps/media/{transmission,arr}.nix` |
+| `hosts/nuc/nord.yaml` | NUC + admin user | `services/apps/media/vpn.nix` |
 | `users/james/github.yaml` | admin user | `users/james/home.nix` (HM sops) |
 | `users/james/proxmox.yaml` | admin user | `users/james/home.nix` (HM sops) |
 

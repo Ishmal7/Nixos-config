@@ -9,7 +9,7 @@
     ./steam.nix
     ./upower.nix
     ./nas.nix
-    # Folder import; the media stack adds its own mySystem.media.enable gate.
-    ./media
+    # App folder: every app is imported here and gates on its own mySystem option.
+    ./apps
   ];
 }

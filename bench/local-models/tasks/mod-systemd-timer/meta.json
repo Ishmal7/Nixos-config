@@ -1,0 +1,7 @@
+{
+  "id": "mod-systemd-timer",
+  "category": "module",
+  "difficulty": "easy",
+  "target": "hello-timer.nix",
+  "checkTimeout": 120
+}
