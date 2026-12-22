@@ -20,9 +20,11 @@
     # The Nuc has nas access for media downloading    
     nas.enable = true;
     
-    # List of server web-apps    
-    homepage.enable = true;
-    lubelogger.enable = true;
+    # List of server web-apps
+    apps = {
+      homepage.enable = true;
+      lubelogger.enable = true;
+    };
     media = {
       enable = true;
       secretsFile = ../../secrets/hosts/nuc/media.yaml;

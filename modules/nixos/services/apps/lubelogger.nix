@@ -6,7 +6,7 @@ let
 in
 
 {
-  options.mySystem.apps.homepage = {
+  options.mySystem.apps.lubelogger = {
     enable = lib.mkEnableOption "lubelogger";
 
     port = mkOption {
