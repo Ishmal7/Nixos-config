@@ -6,5 +6,7 @@
   # mySystem.media.enable gate, and is listed here as one app.
   imports = [
     ./media
+    ./homepage.nix
+    ./lubelogger.nix
   ];
 }

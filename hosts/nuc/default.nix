@@ -15,12 +15,18 @@
     desktop.environment = "none";
     # The NUC is a server and has no dGPU.
     hardware.nvidia.enable = false;
+    hardware.displayllink.enable = false;
+    
+    # The Nuc has nas access for media downloading    
     nas.enable = true;
+    
+    # List of server web-apps    
+    homepage.enable = true;
+    lubelogger.enable = true;
     media = {
       enable = true;
       secretsFile = ../../secrets/hosts/nuc/media.yaml;
       nordSecretsFile = ../../secrets/hosts/nuc/nord.yaml;
     };
-    hardware.displaylink.enable = false;
   };
 }

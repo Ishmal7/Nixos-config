@@ -1,4 +1,4 @@
-{ pkgs, config, lib, ... }:
+{ config, lib, ... }:
 
 let
   inherit (lib) mkEnableOption mkIf mkOption types;
@@ -8,9 +8,19 @@ in
 {
   options.mySystem.apps.homepage = {
     enable = lib.mkEnableOption "lubelogger";
+
+    port = mkOption {
+      type = types.port;
+      default = 5000;
+      description = "Listening port for Lubelogger";
+    };
   };
-  
-  # configuration.nix
-  services.lubelogger.port = 5000;
+  config = lib.mkIf cfg.enable {
+    services.lubelogger = {
+      enable = true;
+      port = cfg.port;
+    };
+  };
 }
+
 
