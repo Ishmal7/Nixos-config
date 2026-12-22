@@ -5,6 +5,38 @@
   ...
 }:
 
+let
+  color = import ../desktop/color.nix;
+  paletteKeys = [
+    "base"
+    "mantle"
+    "crust"
+    "surface0"
+    "surface1"
+    "surface2"
+    "overlay0"
+    "overlay1"
+    "overlay2"
+    "subtext0"
+    "subtext1"
+    "text"
+    "rosewater"
+    "flamingo"
+    "pink"
+    "mauve"
+    "red"
+    "maroon"
+    "peach"
+    "yellow"
+    "green"
+    "teal"
+    "sky"
+    "sapphire"
+    "blue"
+    "lavender"
+  ];
+  paletteLua = lib.concatMapStringsSep "\n" (k: "            ${k} = \"${color.${k}}\",") paletteKeys;
+in
 {
   options.myUser.neovim.enable = lib.mkEnableOption "Neovim";
 
@@ -70,6 +102,36 @@
         -- Disable netrw so nvim-tree owns directory browsing (must come first)
         vim.g.loaded_netrw = 1
         vim.g.loaded_netrwPlugin = 1
+
+        -- Leader keys
+        vim.g.mapleader = " "
+        vim.g.maplocalleader = ","
+
+        -- Editing behavior
+        vim.opt.clipboard = "unnamedplus"
+        vim.opt.updatetime = 250
+        vim.opt.signcolumn = "yes"
+        vim.opt.splitright = true
+        vim.opt.splitbelow = true
+        vim.opt.inccommand = "split"
+        vim.opt.confirm = true
+        vim.opt.completeopt = "menuone,noselect,popup"
+
+        local undodir = vim.fn.stdpath("state") .. "/undo"
+        vim.fn.mkdir(undodir, "p")
+        vim.opt.undodir = undodir
+        vim.opt.undofile = true
+
+        -- Theme: Catppuccin Mocha, palette driven from color.nix
+        require("catppuccin").setup({
+          flavour = "mocha",
+          color_overrides = {
+            mocha = {
+        ${paletteLua}
+            },
+          },
+        })
+        vim.cmd.colorscheme("catppuccin")
 
         -- Numbers and navigation
         vim.opt.number = true
