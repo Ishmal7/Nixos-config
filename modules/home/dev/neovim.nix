@@ -197,13 +197,25 @@ in
         -- Mouse
         vim.opt.mouse = "a"
 
+        -- Telescope
+        local function tel(name)
+          return function()
+            require("telescope.builtin")[name]()
+          end
+        end
+        vim.keymap.set("n", "<leader>ff", tel("find_files"), { desc = "Find files" })
+        vim.keymap.set("n", "<leader>fg", tel("live_grep"), { desc = "Live grep" })
+        vim.keymap.set("n", "<leader>fb", tel("buffers"), { desc = "Buffers" })
+        vim.keymap.set("n", "<leader>fr", tel("oldfiles"), { desc = "Recent files" })
+        vim.keymap.set("n", "<leader>fh", tel("help_tags"), { desc = "Help tags" })
+        vim.keymap.set("n", "<leader>fd", tel("diagnostics"), { desc = "Diagnostics" })
+
         -- File tree
         require("nvim-tree").setup({
           view = { width = 30 },
           renderer = { group_empty = true },
-          filters = { dotfiles = false },
         })
-        vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { silent = true, noremap = true })
+        vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { silent = true })
       '';
     };
   };
