@@ -172,8 +172,8 @@ in
             map("K", vim.lsp.buf.hover, "Hover")
             map("<leader>rn", vim.lsp.buf.rename, "Rename")
             map("<leader>ca", vim.lsp.buf.code_action, "Code action")
-            map("[d", function() vim.diagnostic.goto_prev() end, "Previous diagnostic")
-            map("]d", function() vim.diagnostic.goto_next() end, "Next diagnostic")
+            map("[d", function() vim.diagnostic.jump({ count = -1 }) end, "Previous diagnostic")
+            map("]d", function() vim.diagnostic.jump({ count = 1 }) end, "Next diagnostic")
             vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
           end,
         })
@@ -230,7 +230,7 @@ in
             cpp = { "clang-format" },
           },
         })
-        vim.keymap.set("n", "<leader>f", function()
+        vim.keymap.set("n", "<leader>F", function()
           require("conform").format({ async = true, lsp_format = "fallback" })
         end, { desc = "Format buffer" })
 
