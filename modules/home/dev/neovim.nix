@@ -216,6 +216,22 @@ in
           renderer = { group_empty = true },
         })
         vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { silent = true })
+
+        -- Formatting
+        require("conform").setup({
+          formatters_by_ft = {
+            nix = { "nixfmt" },
+            lua = { "stylua" },
+            python = { "ruff_format" },
+            sh = { "shfmt" },
+            bash = { "shfmt" },
+            c = { "clang-format" },
+            cpp = { "clang-format" },
+          },
+        })
+        vim.keymap.set("n", "<leader>f", function()
+          require("conform").format({ async = true, lsp_format = "fallback" })
+        end, { desc = "Format buffer" })
       '';
     };
   };
