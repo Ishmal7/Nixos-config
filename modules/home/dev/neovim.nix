@@ -77,6 +77,7 @@ in
           nvim-treesitter-with-plugins
           nvim-web-devicons
           nvim-tree-lua
+          rainbow-delimiters-nvim
         ];
 
       # Provides vi and vim shims that launch Neovim.
@@ -232,6 +233,9 @@ in
         vim.keymap.set("n", "<leader>f", function()
           require("conform").format({ async = true, lsp_format = "fallback" })
         end, { desc = "Format buffer" })
+
+        -- Bracket depth colors (Catppuccin supplies the RainbowDelimiter* groups)
+        require("rainbow-delimiters.setup").setup({})
       '';
     };
   };
