@@ -15,7 +15,7 @@
     desktop.environment = "none";
     # The NUC is a server and has no dGPU.
     hardware.nvidia.enable = false;
-    hardware.displayllink.enable = false;
+    hardware.displaylink.enable = false;
     
     # The Nuc has nas access for media downloading    
     nas.enable = true;
