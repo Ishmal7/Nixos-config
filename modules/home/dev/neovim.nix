@@ -142,6 +142,41 @@ in
           end,
         })
 
+        -- LSP: lua_ls needs the Neovim runtime on its library path
+        vim.lsp.config("lua_ls", {
+          settings = {
+            Lua = {
+              runtime = { version = "LuaJIT" },
+              diagnostics = { globals = { "vim" } },
+              workspace = {
+                checkThirdParty = false,
+                library = vim.api.nvim_get_runtime_file("", true),
+              },
+              telemetry = { enable = false },
+            },
+          },
+        })
+
+        vim.lsp.enable({ "nixd", "lua_ls", "basedpyright", "clangd", "bashls" })
+
+        vim.api.nvim_create_autocmd("LspAttach", {
+          callback = function(ev)
+            local map = function(lhs, rhs, desc)
+              vim.keymap.set("n", lhs, rhs, { buffer = ev.buf, desc = desc })
+            end
+            map("gd", vim.lsp.buf.definition, "Go to definition")
+            map("gD", vim.lsp.buf.declaration, "Go to declaration")
+            map("gr", vim.lsp.buf.references, "References")
+            map("gi", vim.lsp.buf.implementation, "Implementation")
+            map("K", vim.lsp.buf.hover, "Hover")
+            map("<leader>rn", vim.lsp.buf.rename, "Rename")
+            map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+            map("[d", function() vim.diagnostic.goto_prev() end, "Previous diagnostic")
+            map("]d", function() vim.diagnostic.goto_next() end, "Next diagnostic")
+            vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
+          end,
+        })
+
         -- Numbers and navigation
         vim.opt.number = true
         vim.opt.scrolloff = 8
