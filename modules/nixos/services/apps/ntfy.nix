@@ -1,10 +1,28 @@
 { config, lib, ...}:
 
 let
-  inherit (lib) mkEnableOption mkIf mkEnable;
+  inherit (lib) mkEnableOption mkIf mkOption types;
   cfg = config.mySystem.apps.ntfy;
 in
-{
-  
 
+{
+  options.mySystem.apps.ntfy = {
+    enable = lib.mkEnableOption "ntfy";
+
+    port = mkOption {
+      type = types.port;
+      default = 8080;
+      # Listening port for Ntfy
+    };
+  };
+  config = lib mkIf cfg.enable {
+    services.ntfy-sh = {
+      enable = true;
+      settings = {
+        base-url = "https://ntfy.kearnslab.com/"
+        behind-proxy = false;
+        listen-http = "0.0.0.0:${toString cfg.port}";
+      };
+    };
+  };
 }
