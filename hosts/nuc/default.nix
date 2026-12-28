@@ -16,10 +16,10 @@
     # The NUC is a server and has no dGPU.
     hardware.nvidia.enable = false;
     hardware.displaylink.enable = false;
-    
-    # The Nuc has nas access for media downloading    
+
+    # The Nuc has nas access for media downloading
     nas.enable = true;
-    
+
     # List of server web-apps
     apps = {
       homepage = {

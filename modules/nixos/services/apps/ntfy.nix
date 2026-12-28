@@ -1,7 +1,7 @@
-{ config, lib, ...}:
+{ config, lib, ... }:
 
 let
-  inherit (lib) mkEnableOption mkIf mkOption types;
+  inherit (lib) mkOption types;
   cfg = config.mySystem.apps.ntfy;
 in
 
@@ -17,7 +17,8 @@ in
 
     allowedHosts = mkOption {
       type = types.str;
-      default = "localhost:${toString cfg.port}, 127.0.0.1:${toString cfg.port}"
+      default = "localhost:${toString cfg.port}, 127.0.0.1:${toString cfg.port}";
+    };
   };
   config = lib.mkIf cfg.enable {
     services.ntfy-sh = {

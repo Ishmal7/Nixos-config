@@ -1,7 +1,7 @@
 { config, lib, ... }:
 
 let
-  inherit (lib) mkEnableOption mkIf mkOption types;
+  inherit (lib) mkOption types;
   cfg = config.mySystem.apps.lubelogger;
 in
 
@@ -18,12 +18,10 @@ in
   config = lib.mkIf cfg.enable {
     services.lubelogger = {
       enable = true;
-      port = cfg.port;
+      inherit (cfg) port;
       # No reverse proxy yet: expose directly on the LAN.
       listenAddress = "0.0.0.0";
       openFirewall = true;
     };
   };
 }
-
-
