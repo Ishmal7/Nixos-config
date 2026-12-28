@@ -28,9 +28,11 @@
       };
       lubelogger.enable = true;
       ntfy.enable = true;
+      audiobookshelf.enable = true;
+      technitium.enable = true;
     };
     media = {
-      enable = true;
+      enable = false;
       secretsFile = ../../secrets/hosts/nuc/media.yaml;
       nordSecretsFile = ../../secrets/hosts/nuc/nord.yaml;
     };

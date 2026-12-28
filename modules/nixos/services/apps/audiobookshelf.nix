@@ -9,27 +9,27 @@ in
   options.mySystem.apps.audiobookshelf = {
     enable = lib.mkEnableOption "audiobookshelf";
 
-    ports = mkOption {
+    port = mkOption {
       type = types.port;
       default = 8000;
+      description = "Port Audiobookshelf listens on.";
     };
 
-    # Comma seperated host heades that service accepts
-    hosts = mkOption {
+    host = mkOption {
       type = types.str;
-      default = "0.0.0.0"; # to be changed after fill migration
+      default = "0.0.0.0";
+      description = "Address Audiobookshelf binds to.";
     };
   };
 
   config = lib.mkIf cfg.enable {
     services.audiobookshelf = {
       enable = true;
-      inherit (cfg) port;
-      host = cfg.allowedHosts;
+      inherit (cfg) port host;
       openFirewall = true;
     };
-  };
 
-  # allows abs to have access to the media stack on the nas
-  users.users.audiobookshelf.extraGroups = [ "truenas-media" ];
+    # allows abs to have access to the media stack on the nas
+    users.users.audiobookshelf.extraGroups = [ "truenas-media" ];
+  };
 }
