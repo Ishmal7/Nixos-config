@@ -22,8 +22,12 @@
     
     # List of server web-apps
     apps = {
-      homepage.enable = true;
+      homepage = {
+        enable = true;
+        allowedHosts = "homepage.kearnslab.com,192.168.0.145:8082,nuc.lan:8082,nuc:8082,localhost:8082,127.0.0.1:8082";
+      };
       lubelogger.enable = true;
+      ntfy.enable = true;
     };
     media = {
       enable = true;

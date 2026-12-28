@@ -60,30 +60,6 @@
         providers.ollama = {
           name = "Ollama";
           settings.baseURL = config.myUser.opencode.ollamaUrl;
-
-          models = {
-            "gemma-4-26B-A4B-it" = {
-              modelID = "hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M";
-              name = "Gemma 4 26B A4B";
-              # Declared context must stay within the model's trained window.
-              limit.context = 65536;
-            };
-
-            "qwen3.5-9b" = {
-              modelID = "qwen3.5:9b";
-              name = "Qwen 3.5 9B";
-              limit.context = 131072;
-              # limit.output = 8192;
-            };
-
-            "qwen3.8-27b" = {
-              modelID = "qwen3.8:27b";
-              name = "Qwen 3.8 27B";
-              # Matches the server's num_ctx; a larger value makes requests truncate silently.
-              limit.context = 32768;
-              # limit.output = 8192;
-            };
-          };
         };
       };
     };

@@ -44,8 +44,8 @@ in
         background = {
           image = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Morning_views_from_the_summit_of_Mount_Kosciuszko%2C_Kosciuszko_National_Park_21.jpg/1280px-Morning_views_from_the_summit_of_Mount_Kosciuszko%2C_Kosciuszko_National_Park_21.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail";
           blur = "md"; # sm, md, xl
-          brightness = 50; # 0-100
-          opacity = 40; # 0-100
+          brightness = 60; # 0-100
+          opacity = 60; # 0-100
           saturate = 50; # 0-100
         };
         layout = {

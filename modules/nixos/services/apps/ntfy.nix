@@ -14,12 +14,16 @@ in
       default = 8080;
       # Listening port for Ntfy
     };
+
+    allowedHosts = mkOption {
+      type = types.str;
+      default = "localhost:${toString cfg.port}, 127.0.0.1:${toString cfg.port}"
   };
-  config = lib mkIf cfg.enable {
+  config = lib.mkIf cfg.enable {
     services.ntfy-sh = {
       enable = true;
       settings = {
-        base-url = "https://ntfy.kearnslab.com/"
+        base-url = "https://ntfy.kearnslab.com/";
         behind-proxy = false;
         listen-http = "0.0.0.0:${toString cfg.port}";
       };

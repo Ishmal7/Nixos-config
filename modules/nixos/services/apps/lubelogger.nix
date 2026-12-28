@@ -19,6 +19,9 @@ in
     services.lubelogger = {
       enable = true;
       port = cfg.port;
+      # No reverse proxy yet: expose directly on the LAN.
+      listenAddress = "0.0.0.0";
+      openFirewall = true;
     };
   };
 }
