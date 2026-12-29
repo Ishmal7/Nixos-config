@@ -29,7 +29,10 @@
       lubelogger.enable = true;
       ntfy.enable = true;
       audiobookshelf.enable = true;
-      technitium.enable = true;
+      technitium = {
+        enable = false;
+        exposeWebUI = false;
+      };
     };
     media = {
       enable = false;

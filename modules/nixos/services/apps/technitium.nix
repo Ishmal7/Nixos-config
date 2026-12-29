@@ -31,11 +31,10 @@ in
       enable = true;
       inherit (cfg) openFirewall;
       firewallUDPPorts = [ 53 ];
-      firewallTCPPorts = [ 53 ] ++ optional cfg.exposeWebUI 5380; #change to 53443 when setting up reverse proxy
+      firewallTCPPorts = [ 53 ] ++ optional cfg.exposeWebUI 5380; # change to 53443 when setting up reverse proxy
     };
 
     # Free port 53 if systemd-resolved is in use
     services.resolved.settings.Resolve.DNSStubListener = "no";
   };
 }
-
