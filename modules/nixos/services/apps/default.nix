@@ -11,7 +11,7 @@
     ./lubelogger.nix
     ./media
     ./ntfy.nix
-    ./technitium.nix
+    ./tandoor.nix
     ./seerr.nix
   ];
 }
