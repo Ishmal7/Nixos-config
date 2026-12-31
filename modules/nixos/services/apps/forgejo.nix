@@ -1,5 +1,16 @@
 { config, lib, ...}:
 
+# Host settings
+# mySystem.apps.forgejo = {
+#   enable = true;
+#   stateDir = "/var/lib/forgejo";
+#   address = "127.0.0.1";
+#   port = 3000;
+#   domain = "forgjo.kearnslab.com";
+#   openFirewall = false;
+#   allowedRegistration = false;
+# };
+
 let
   inherit (lib) mkIf mkOption mkEnableOption;
   cfg = config.mySystem.apps.forgejo;

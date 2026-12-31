@@ -1,5 +1,12 @@
 { config, lib, ... }:
 
+# Host settings
+# mySystem.apps.ntfy = {
+#   enable = true;
+#   port = 8080;
+#   allowedHosts = "localhost:8080, 127.0.0.1:8080";
+# };
+
 let
   inherit (lib) mkOption types;
   cfg = config.mySystem.apps.ntfy;

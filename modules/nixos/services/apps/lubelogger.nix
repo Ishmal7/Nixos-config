@@ -1,5 +1,11 @@
 { config, lib, ... }:
 
+# Host settings
+# mySystem.apps.lubelogger = {
+#   enable = true;
+#   port = 5000;
+# };
+
 let
   inherit (lib) mkOption types;
   cfg = config.mySystem.apps.lubelogger;

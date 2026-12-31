@@ -5,6 +5,13 @@
   ...
 }:
 
+# Host settings
+# mySystem.apps.homepage = {
+#   enable = true;
+#   port = 8082;
+#   allowedHosts = "localhost:8082,127.0.0.1:8082";
+# };
+
 let
   inherit (lib) mkOption types;
   cfg = config.mySystem.apps.homepage;

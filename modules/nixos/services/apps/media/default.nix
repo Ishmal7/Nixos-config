@@ -1,5 +1,14 @@
 { config, lib, ... }:
 
+# Host settings
+# mySystem.nas.enable = true;
+# mySystem.media = {
+#   enable = true;
+#   mediaRoot = "/mnt/truenas/media";
+#   secretsFile = ../../secrets/hosts/nuc/media.yaml;
+#   nordSecretsFile = ../../secrets/hosts/nuc/nord.yaml;
+# };
+
 let
   inherit (lib)
     mkEnableOption

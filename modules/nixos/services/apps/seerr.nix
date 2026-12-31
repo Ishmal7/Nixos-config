@@ -1,5 +1,12 @@
 { config, lib, ... }:
 
+# Host settings
+# mySystem.apps.seerr = {
+#   enable = true;
+#   port = 5055;
+#   openFirewall = false;
+# };
+
 let
   inherit (lib) mkOption types;
   cfg = config.mySystem.apps.seerr;

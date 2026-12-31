@@ -1,5 +1,12 @@
 { config, lib, ... }:
 
+# Host settings
+# mySystem.apps.audiobookshelf = {
+#   enable = true;
+#   port = 8000;
+#   host = "0.0.0.0";
+# };
+
 let
   inherit (lib) mkOption types;
   cfg = config.mySystem.apps.audiobookshelf;

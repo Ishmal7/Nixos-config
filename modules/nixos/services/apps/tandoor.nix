@@ -1,5 +1,14 @@
 { config, lib, ... }:
 
+# Host settings
+# mySystem.apps.tandoor = {
+#   enable = true;
+#   address = "127.0.0.1";
+#   port = 8002;
+#   openFirewall = false;
+#   extraConfig = { };
+# };
+
 let
   inherit (lib) mkEnableOption mkIf mkOption optionals types;
   cfg = config.mySystem.apps.tandoor;
