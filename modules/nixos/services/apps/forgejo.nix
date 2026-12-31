@@ -1,4 +1,4 @@
-{ config, lib, ...}:
+{ config, lib, ... }:
 
 # Host settings
 # mySystem.apps.forgejo = {
@@ -12,7 +12,12 @@
 # };
 
 let
-  inherit (lib) mkIf mkOption types optionals mkEnableOption;
+  inherit (lib)
+    mkIf
+    mkOption
+    types
+    optionals
+    ;
   cfg = config.mySystem.apps.forgejo;
 in
 {
@@ -28,7 +33,7 @@ in
     address = mkOption {
       type = types.str;
       default = "127.0.0.1";
-      description = "listening address"; #use 0.0.0.0 for remote address
+      description = "listening address"; # use 0.0.0.0 for remote address
     };
 
     port = mkOption {
@@ -61,12 +66,12 @@ in
     services.forgejo = {
       enable = true;
       lfs.enable = true;
-      
+
       settings = {
         server = {
           DOMAIN = cfg.domain;
-                    # The address shown in links. Use https once TLS is set up.
-            #ROOT_URL = "https://${cfg.domain}/";
+          # The address shown in links. Use https once TLS is set up.
+          #ROOT_URL = "https://${cfg.domain}/";
           HTTP_ADDR = cfg.address;
           HTTP_PORT = cfg.port;
         };
@@ -75,30 +80,28 @@ in
         service.DISABLE_REGISTRATION = !cfg.allowedRegistration;
       };
     };
-      
+
     # Adds the port only if openFirewall is true, otherwise an empty list
     networking.firewall.allowedTCPPorts = optionals cfg.openFirewall [ cfg.port ];
 
     # Encrypted backups, created only if a repository is set
-   # services.restic.backups.forgejo = mkIf (cfg.backupRepository != null) {
-   #   repository = cfg.backupRepository;
-      # File on the server holding the backup password (not in Git)
-   #   passwordFile = "/var/lib/secrets/restic-forgejo";
-   #   initialize = true; # create the repository on first run
+    # services.restic.backups.forgejo = mkIf (cfg.backupRepository != null) {
+    #   repository = cfg.backupRepository;
+    # File on the server holding the backup password (not in Git)
+    #   passwordFile = "/var/lib/secrets/restic-forgejo";
+    #   initialize = true; # create the repository on first run
 
-      # What to back up: repositories, SQLite database and uploads
-   #   paths = [ config.services.forgejo.stateDir ];
+    # What to back up: repositories, SQLite database and uploads
+    #   paths = [ config.services.forgejo.stateDir ];
 
-      # Stop Forgejo during the backup so the files are consistent
-   #   backupPrepareCommand = "${systemctl} stop forgejo.service";
-   #   backupCleanupCommand = "${systemctl} start forgejo.service";
+    # Stop Forgejo during the backup so the files are consistent
+    #   backupPrepareCommand = "${systemctl} stop forgejo.service";
+    #   backupCleanupCommand = "${systemctl} start forgejo.service";
 
-   #   timerConfig = {
-   #    OnCalendar = "03:00"; # every day at 3 am
-   #    Persistent = true;    # run at next boot if the machine was off
-   #   };
-   # };
+    #   timerConfig = {
+    #    OnCalendar = "03:00"; # every day at 3 am
+    #    Persistent = true;    # run at next boot if the machine was off
+    #   };
+    # };
   };
 }
-
-

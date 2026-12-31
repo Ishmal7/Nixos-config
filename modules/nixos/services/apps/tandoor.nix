@@ -10,7 +10,13 @@
 # };
 
 let
-  inherit (lib) mkEnableOption mkIf mkOption optionals types;
+  inherit (lib)
+    mkEnableOption
+    mkIf
+    mkOption
+    optionals
+    types
+    ;
   cfg = config.mySystem.apps.tandoor;
   stateDir = "/var/lib/tandoor-recipes";
 in
@@ -62,7 +68,10 @@ in
     services.tandoor-recipes = {
       enable = true;
       inherit (cfg) address port;
-      extraConfig = { MEDIA_ROOT = "${stateDir}/media"; } // cfg.extraConfig;
+      extraConfig = {
+        MEDIA_ROOT = "${stateDir}/media";
+      }
+      // cfg.extraConfig;
     };
 
     systemd.services.tandoor-recipes = {
