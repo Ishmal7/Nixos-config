@@ -12,7 +12,7 @@
 # };
 
 let
-  inherit (lib) mkIf mkOption mkEnableOption;
+  inherit (lib) mkIf mkOption types mkEnableOption;
   cfg = config.mySystem.apps.forgejo;
 in
 {
@@ -72,7 +72,7 @@ in
         };
 
         # "!" means "not": allowing registration = not disabled
-        service.DISABLE_REGISTRATION = !cfg.allowRegistration;
+        service.DISABLE_REGISTRATION = !cfg.allowedRegistration;
       };
     };
       
