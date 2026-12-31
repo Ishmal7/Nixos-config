@@ -12,7 +12,7 @@
 # };
 
 let
-  inherit (lib) mkIf mkOption types mkEnableOption;
+  inherit (lib) mkIf mkOption types optionals mkEnableOption;
   cfg = config.mySystem.apps.forgejo;
 in
 {
