@@ -7,6 +7,7 @@
   imports = [
     ./adguard.nix
     ./audiobookshelf.nix
+    ./forgejo.nix
     ./homepage.nix
     ./lubelogger.nix
     ./media
