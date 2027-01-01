@@ -12,6 +12,7 @@
     ./lubelogger.nix
     ./media
     ./ntfy.nix
+    ./romm.nix
     ./tandoor.nix
     ./seerr.nix
   ];

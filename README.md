@@ -18,7 +18,7 @@ choose hardware and features; they never name users or import dotfiles.
 │   └── mkHost.nix                # sops + HM + vpn-confinement + noctalia wiring
 ├── hosts/
 │   ├── nuc/
-│   │   ├── default.nix           # mySystem.* toggles
+│   │   ├── default.nix           # mySystem.* toggles + wired-only network
 │   │   └── hardware-configuration.nix
 │   └── vivobook/
 │       ├── default.nix
@@ -29,9 +29,12 @@ choose hardware and features; they never name users or import dotfiles.
 │   │   ├── default.nix
 │   │   ├── core/                 # boot, locale, networking, lan, nix, fonts, sops, users, packages
 │   │   ├── desktop/              # default, hyprland, cosmic, sddm, plymouth
+│   │   │   └── sddm-assets/      # SDDM background video + poster frame
 │   │   ├── hardware/             # audio, nvidia, displaylink
 │   │   └── services/             # ssh, tailscale, cups, upower, steam, nas, apps/
-│   │       └── apps/             # per-app modules; media/ is one complete app
+│   │       └── apps/             # adguard, audiobookshelf, forgejo, homepage,
+│   │                             # lubelogger, mqtt, ntfy, romm, seerr, tandoor;
+│   │                             # media/ is one complete app
 │   └── home/                     # myUser.*
 │       ├── default.nix
 │       ├── host-bridge.nix       # the only HM file that reads osConfig
@@ -103,6 +106,7 @@ host and gated on its own `mySystem.apps.<name>.enable` option (default
 | `mySystem.apps.homepage` | Homepage | dashboard; default port `8082`; configure `allowedHosts` for the hostnames it accepts |
 | `mySystem.apps.lubelogger` | LubeLogger | vehicle maintenance; default `0.0.0.0:5000` |
 | `mySystem.apps.ntfy` | ntfy | notifications; default port `8080` |
+| `mySystem.apps.romm` | RomM | ROM manager; requires `mySystem.nas.enable = true`; binds `/mnt/truenas/media/Roms` into RomM's library; nginx on `127.0.0.1:80` by default |
 | `mySystem.apps.seerr` | Seerr | media requests; default port `5055`; `openFirewall = false` by default |
 | `mySystem.apps.tandoor` | Tandoor Recipes | default `127.0.0.1:8002`; reads `secrets/hosts/nuc/tandoor.yaml` for `SECRET_KEY` |
 
