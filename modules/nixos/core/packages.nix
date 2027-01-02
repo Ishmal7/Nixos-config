@@ -44,6 +44,7 @@ in
     ++ lib.optionals cfg.apps [
       pkgs.firefox
       pkgs.libreoffice
+      pkgs.notepad-next
       pkgs.obsidian
       pkgs.quickshell
       pkgs.tela-icon-theme

@@ -13,6 +13,7 @@
     ./media
     ./ntfy.nix
     ./romm.nix
+    ./searxng.nix
     ./tandoor.nix
     ./seerr.nix
   ];

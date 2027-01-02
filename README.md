@@ -33,8 +33,8 @@ choose hardware and features; they never name users or import dotfiles.
 │   │   ├── hardware/             # audio, nvidia, displaylink
 │   │   └── services/             # ssh, tailscale, cups, upower, steam, nas, apps/
 │   │       └── apps/             # adguard, audiobookshelf, forgejo, homepage,
-│   │                             # lubelogger, mqtt, ntfy, romm, seerr, tandoor;
-│   │                             # media/ is one complete app
+│   │                             # lubelogger, mqtt, ntfy, romm, searxng, seerr,
+│   │                             # tandoor; media/ is one complete app
 │   └── home/                     # myUser.*
 │       ├── default.nix
 │       ├── host-bridge.nix       # the only HM file that reads osConfig
@@ -107,6 +107,7 @@ host and gated on its own `mySystem.apps.<name>.enable` option (default
 | `mySystem.apps.lubelogger` | LubeLogger | vehicle maintenance; default `0.0.0.0:5000` |
 | `mySystem.apps.ntfy` | ntfy | notifications; default port `8080` |
 | `mySystem.apps.romm` | RomM | ROM manager; requires `mySystem.nas.enable = true`; binds `/mnt/truenas/media/Roms` into RomM's library; nginx on `127.0.0.1:80` by default |
+| `mySystem.apps.searxng` | SearXNG | meta-search engine; default `127.0.0.1:8888`; requires `environmentFile` containing `SEARXNG_SECRET`; local Valkey limiter enabled by default |
 | `mySystem.apps.seerr` | Seerr | media requests; default port `5055`; `openFirewall = false` by default |
 | `mySystem.apps.tandoor` | Tandoor Recipes | default `127.0.0.1:8002`; reads `secrets/hosts/nuc/tandoor.yaml` for `SECRET_KEY` |
 
